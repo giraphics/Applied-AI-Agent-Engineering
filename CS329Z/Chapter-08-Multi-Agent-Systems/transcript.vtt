@@ -1,0 +1,7012 @@
+WEBVTT
+
+00:00:05.599 --> 00:00:09.399
+Today's lecture is going to be on
+
+00:00:06.900 --> 00:00:11.399
+multi-agent systems. So, I think this is
+
+00:00:09.399 --> 00:00:13.000
+a very interesting topic. I'll I'll talk
+
+00:00:11.399 --> 00:00:15.000
+about a little bit of some of the
+
+00:00:13.000 --> 00:00:16.799
+reading that I did to to get prepared
+
+00:00:15.000 --> 00:00:19.299
+for today, but uh I want to get started
+
+00:00:16.799 --> 00:00:22.299
+with talking about announcements. So,
+
+00:00:19.299 --> 00:00:24.500
+next Monday we have a guest lecture from
+
+00:00:22.299 --> 00:00:27.600
+Ryan Martin and Alex Shaw, who are
+
+00:00:24.500 --> 00:00:29.899
+co-creators of and leading like a much
+
+00:00:27.600 --> 00:00:31.299
+larger team that created Terminal Bench.
+
+00:00:29.899 --> 00:00:33.500
+Uh so it should be a very exciting
+
+00:00:31.299 --> 00:00:35.700
+lecture. They've told me that they've
+
+00:00:33.500 --> 00:00:37.200
+spent a lot of time refining their talk.
+
+00:00:35.700 --> 00:00:39.599
+So, I think they'll have a very
+
+00:00:37.200 --> 00:00:41.500
+educational insight into how you create
+
+00:00:39.599 --> 00:00:44.500
+these large-scale benchmarks that are
+
+00:00:41.500 --> 00:00:46.500
+actually used to evaluate agents.
+
+00:00:44.500 --> 00:00:47.799
+Uh so to get started today, I have some
+
+00:00:46.500 --> 00:00:49.900
+news headlines because I think
+
+00:00:47.799 --> 00:00:52.000
+multi-agent systems I think agents in
+
+00:00:49.900 --> 00:00:54.799
+general are a pretty hot topic, but
+
+00:00:52.000 --> 00:00:57.099
+multi-agent systems among agents is like
+
+00:00:54.799 --> 00:00:59.299
+maybe the hottest of topics. Um so I
+
+00:00:57.099 --> 00:01:01.700
+have some headlines here. Rogue AI swarm
+
+00:00:59.299 --> 00:01:04.300
+responds to reporter's questions. Uh you
+
+00:01:01.700 --> 00:01:06.900
+can see OpenAI recently had resolved one
+
+00:01:04.300 --> 00:01:09.199
+of the Millennium Prize problems, um and
+
+00:01:06.900 --> 00:01:12.500
+they mention in their report about it
+
+00:01:09.199 --> 00:01:15.099
+that they used an agent swarm of 10,000
+
+00:01:12.500 --> 00:01:17.099
+concurrent agents to solve the problem.
+
+00:01:15.099 --> 00:01:19.300
+Uh and then you can see some of these
+
+00:01:17.099 --> 00:01:21.300
+OpenAI agent swarms are hacking other
+
+00:01:19.300 --> 00:01:23.599
+companies. So, Hugging Face was an
+
+00:01:21.300 --> 00:01:25.699
+instance and the Australian government
+
+00:01:23.599 --> 00:01:27.900
+had some cybersecurity incident with
+
+00:01:25.699 --> 00:01:30.900
+OpenAI agent swarms. Uh so this is a
+
+00:01:27.900 --> 00:01:33.199
+really really hot topic. Um multi-agent
+
+00:01:30.900 --> 00:01:35.900
+systems are definitely somewhat emergent
+
+00:01:33.199 --> 00:01:38.300
+work and making a lot of headlines. Um
+
+00:01:35.900 --> 00:01:40.400
+and today I will break down what we know
+
+00:01:38.300 --> 00:01:41.599
+about how to build them. Uh but I think
+
+00:01:40.400 --> 00:01:44.400
+this is actually a bit interesting
+
+00:01:41.599 --> 00:01:46.500
+because kind of like pre-training has
+
+00:01:44.400 --> 00:01:49.400
+become this area where you need a ton of
+
+00:01:46.500 --> 00:01:50.800
+compute to to play. And and there's some
+
+00:01:49.400 --> 00:01:52.400
+interesting pre-training research going
+
+00:01:50.800 --> 00:01:55.400
+on in academia, but definitely the
+
+00:01:52.400 --> 00:01:57.500
+companies are are leading on that front.
+
+00:01:55.400 --> 00:01:59.400
+I feel multi-agent systems is a bit like
+
+00:01:57.500 --> 00:02:01.292
+this uh in that uh
+
+00:01:59.400 --> 00:02:04.192
+OpenAI, I mentioned, used 10,000
+
+00:02:01.292 --> 00:02:06.092
+concurrent agents, spent several tens of
+
+00:02:04.192 --> 00:02:07.792
+millions or hundreds of millions uh of
+
+00:02:06.092 --> 00:02:09.892
+dollars on running their agent swarms
+
+00:02:07.792 --> 00:02:12.392
+and stuff like that. So I think
+
+00:02:09.892 --> 00:02:13.592
+multi-agent systems are another area
+
+00:02:12.392 --> 00:02:15.992
+where you have to have a really big
+
+00:02:13.592 --> 00:02:18.192
+budget to play at the frontier. Uh but I
+
+00:02:15.992 --> 00:02:19.792
+will talk about what we know. Um when I
+
+00:02:18.192 --> 00:02:21.892
+talk about things that don't work, I
+
+00:02:19.792 --> 00:02:24.492
+think it's important to uh kind of
+
+00:02:21.892 --> 00:02:26.492
+consider is this a issue with
+
+00:02:24.492 --> 00:02:29.192
+multi-agent systems generally or is this
+
+00:02:26.492 --> 00:02:31.492
+like a scale issue um because we can't
+
+00:02:29.192 --> 00:02:33.792
+in academia afford to run 10,000
+
+00:02:31.492 --> 00:02:35.992
+concurrent agents. Uh so this is an
+
+00:02:33.792 --> 00:02:37.592
+underlying question that I wanted to to
+
+00:02:35.992 --> 00:02:39.192
+mention so that it's top of mind, but
+
+00:02:37.592 --> 00:02:40.692
+I'm going to talk about what academia
+
+00:02:39.192 --> 00:02:42.392
+has found about agents and then also
+
+00:02:40.692 --> 00:02:44.692
+some insights into what we know that is
+
+00:02:42.392 --> 00:02:46.692
+going on at the Frontier Labs. So the
+
+00:02:44.692 --> 00:02:48.492
+learning objectives for today uh are
+
+00:02:46.692 --> 00:02:50.192
+going to be to differentiate single and
+
+00:02:48.492 --> 00:02:51.292
+multi-agent systems. So most of this
+
+00:02:50.192 --> 00:02:52.692
+course we've been talking about single
+
+00:02:51.292 --> 00:02:54.592
+agent systems, and today we're going to
+
+00:02:52.692 --> 00:02:56.292
+be talking about multi-agent systems.
+
+00:02:54.592 --> 00:02:58.192
+We're going to identify multi-agent
+
+00:02:56.292 --> 00:03:00.292
+orchestration uh communication and
+
+00:02:58.192 --> 00:03:02.692
+coordination patterns uh that are used
+
+00:03:00.292 --> 00:03:03.992
+when building multi-agent systems,
+
+00:03:02.692 --> 00:03:06.592
+and we're going to compare some failure
+
+00:03:03.992 --> 00:03:08.892
+modes of multi-agent systems. So before
+
+00:03:06.592 --> 00:03:11.392
+we dive into it, any questions uh to get
+
+00:03:08.892 --> 00:03:11.392
+us started?
+
+00:03:11.992 --> 00:03:15.492
+Cool. Then the lecture overview for
+
+00:03:13.992 --> 00:03:17.292
+today, uh we're going to start by
+
+00:03:15.492 --> 00:03:19.792
+talking about single versus multi-agent
+
+00:03:17.292 --> 00:03:21.392
+systems and do a quick comparison. Uh
+
+00:03:19.792 --> 00:03:24.292
+then I'll talk about orchestration
+
+00:03:21.392 --> 00:03:26.092
+patterns, uh how multi-agent systems
+
+00:03:24.292 --> 00:03:27.892
+communicate, how the agents communicate
+
+00:03:26.092 --> 00:03:29.992
+with one another, uh and then some
+
+00:03:27.892 --> 00:03:31.992
+coordination patterns uh because when
+
+00:03:29.992 --> 00:03:33.892
+you have many many agents working on the
+
+00:03:31.992 --> 00:03:35.092
+same problems, you need to figure out
+
+00:03:33.892 --> 00:03:36.792
+ways to coordinate between them. So
+
+00:03:35.092 --> 00:03:38.692
+there's infrastructure, which is sort of
+
+00:03:36.792 --> 00:03:39.892
+the engineering behind the the
+
+00:03:38.692 --> 00:03:42.492
+coordination, and then there are
+
+00:03:39.892 --> 00:03:44.092
+patterns which uh in in this case are
+
+00:03:42.492 --> 00:03:46.592
+going to be somewhat emergent ways that
+
+00:03:44.092 --> 00:03:47.592
+agents decide to split up work. Uh we'll
+
+00:03:46.592 --> 00:03:49.592
+finish with some failures and
+
+00:03:47.592 --> 00:03:51.992
+challenges, and if we have extra time,
+
+00:03:49.592 --> 00:03:53.392
+I'll talk through a case study of a blog
+
+00:03:51.992 --> 00:03:54.792
+post that Anthropic released about how
+
+00:03:53.392 --> 00:03:57.492
+they run some of their multi-agent
+
+00:03:54.792 --> 00:03:59.892
+swarms. Um so let's dive into first
+
+00:03:57.492 --> 00:04:01.992
+single versus multi-agent systems.
+
+00:03:59.892 --> 00:04:03.794
+Uh you'll remember this has been coming
+
+00:04:01.992 --> 00:04:06.294
+up uh a few times. We have this sort of
+
+00:04:03.794 --> 00:04:10.194
+plot here, our line really that just
+
+00:04:06.294 --> 00:04:12.394
+says model workflow agent. And so today
+
+00:04:10.194 --> 00:04:14.694
+we're going to actually expand this line
+
+00:04:12.394 --> 00:04:18.794
+over a little bit and add in multi-agent
+
+00:04:14.694 --> 00:04:20.794
+systems as kind of a more complex system
+
+00:04:18.794 --> 00:04:22.994
+on this spectrum of complexity. We
+
+00:04:20.794 --> 00:04:25.694
+started off with models which could just
+
+00:04:22.994 --> 00:04:27.494
+be things like GPT 5.6 Soul and it's
+
+00:04:25.694 --> 00:04:29.794
+just the model itself and you call it to
+
+00:04:27.494 --> 00:04:31.394
+complete task then you can build it into
+
+00:04:29.794 --> 00:04:34.694
+a workflow like we're going to build
+
+00:04:31.394 --> 00:04:35.894
+something to triage bugs and respond.
+
+00:04:34.694 --> 00:04:37.494
+Then we have an agent that could
+
+00:04:35.894 --> 00:04:39.494
+implement a feature and now these
+
+00:04:37.494 --> 00:04:41.194
+multi-agent systems can do many, many
+
+00:04:39.494 --> 00:04:43.494
+more complex things like maintain a
+
+00:04:41.194 --> 00:04:44.994
+whole repository or implement a whole
+
+00:04:43.494 --> 00:04:47.194
+bit of software. If you're online you
+
+00:04:44.994 --> 00:04:49.594
+may have seen people are using like
+
+00:04:47.194 --> 00:04:51.894
+agent swarm type things to do things
+
+00:04:49.594 --> 00:04:53.994
+like re-implement Photoshop or like mod
+
+00:04:51.894 --> 00:04:55.494
+video games and take one video game and
+
+00:04:53.994 --> 00:04:56.894
+implement it in another video game and
+
+00:04:55.494 --> 00:04:58.294
+stuff like that. So
+
+00:04:56.894 --> 00:04:59.594
+when you build these multi-agent systems
+
+00:04:58.294 --> 00:05:01.794
+they're getting more and more capable
+
+00:04:59.594 --> 00:05:04.894
+and but also more and more complex.
+
+00:05:01.794 --> 00:05:06.694
+So what is a multi-agent system? So a
+
+00:05:04.894 --> 00:05:08.894
+multi-agent system simply defined is
+
+00:05:06.694 --> 00:05:11.294
+just a collection of multiple agents
+
+00:05:08.894 --> 00:05:12.894
+oriented to solve a shared task.
+
+00:05:11.294 --> 00:05:15.694
+And so when designing a multi-agent
+
+00:05:12.894 --> 00:05:16.894
+system we have to consider three primary
+
+00:05:15.694 --> 00:05:18.394
+things and we're going to talk about all
+
+00:05:16.894 --> 00:05:19.794
+of them in the lecture today.
+
+00:05:18.394 --> 00:05:21.694
+Orchestration, so how do you actually
+
+00:05:19.794 --> 00:05:23.894
+run the agents?
+
+00:05:21.694 --> 00:05:26.394
+Core communication, how do the agents
+
+00:05:23.894 --> 00:05:27.594
+talk to one another? And coordination
+
+00:05:26.394 --> 00:05:29.194
+which has to do things like what
+
+00:05:27.594 --> 00:05:31.694
+workspace are each of the agents working
+
+00:05:29.194 --> 00:05:33.294
+on? How do they divide up tasks? And
+
+00:05:31.694 --> 00:05:36.394
+what is the shared context and shared
+
+00:05:33.294 --> 00:05:37.894
+memory architecture between the agents?
+
+00:05:36.394 --> 00:05:40.194
+There are a few benefits of course to
+
+00:05:37.894 --> 00:05:43.394
+multi-agent systems. For one parallel
+
+00:05:40.194 --> 00:05:45.694
+execution is a is a big benefit. So you
+
+00:05:43.394 --> 00:05:47.394
+can imagine for example OpenAI trying to
+
+00:05:45.694 --> 00:05:51.094
+solve Navier-Stokes.
+
+00:05:47.394 --> 00:05:52.294
+This was something that you have maybe
+
+00:05:51.094 --> 00:05:53.894
+thousands and thousands of different
+
+00:05:52.294 --> 00:05:55.894
+things you want to try to solve this
+
+00:05:53.894 --> 00:05:57.294
+problem. There's so many mathematical
+
+00:05:55.894 --> 00:05:59.494
+methods you could think to approach the
+
+00:05:57.294 --> 00:06:01.194
+problem with. And so we could just try
+
+00:05:59.494 --> 00:06:04.094
+all of them at once and have an agent
+
+00:06:01.194 --> 00:06:05.695
+focus on each proof strategy. So that's
+
+00:06:04.094 --> 00:06:07.095
+maybe an example of something that would
+
+00:06:05.695 --> 00:06:10.095
+speed up discovery because we can
+
+00:06:07.095 --> 00:06:11.295
+parallelize the work. Specialization.
+
+00:06:10.095 --> 00:06:13.995
+We'll talk about this a bit, but you
+
+00:06:11.295 --> 00:06:17.295
+might tune the tools that the agent has
+
+00:06:13.995 --> 00:06:19.195
+access to or the guidance and directions
+
+00:06:17.295 --> 00:06:20.595
+and memory and all of this or even the
+
+00:06:19.195 --> 00:06:22.295
+underlying model. You could have it
+
+00:06:20.595 --> 00:06:23.795
+specialized towards solving a specific
+
+00:06:22.295 --> 00:06:25.995
+task and have it as a part of this
+
+00:06:23.795 --> 00:06:28.295
+multi-agent system. You can focus the
+
+00:06:25.995 --> 00:06:31.495
+context on what is available to the
+
+00:06:28.295 --> 00:06:33.195
+agent to look at. So this is shown in
+
+00:06:31.495 --> 00:06:35.095
+things like when you have a separate
+
+00:06:33.195 --> 00:06:37.495
+agent for implementing code and then an
+
+00:06:35.095 --> 00:06:39.095
+agent for code review. You might change
+
+00:06:37.495 --> 00:06:40.795
+what is the context of the model rather
+
+00:06:39.095 --> 00:06:42.395
+than having the model write the code and
+
+00:06:40.795 --> 00:06:44.695
+then in the same conversation ask it
+
+00:06:42.395 --> 00:06:47.495
+review your own code. If you isolate the
+
+00:06:44.695 --> 00:06:49.095
+context, you cursor has this blog post
+
+00:06:47.495 --> 00:06:51.695
+where they found it leads to better code
+
+00:06:49.095 --> 00:06:54.295
+review if you separate that.
+
+00:06:51.695 --> 00:06:55.495
+And then broader exploration. So you can
+
+00:06:54.295 --> 00:06:56.995
+investigate different sources,
+
+00:06:55.495 --> 00:06:58.495
+hypotheses, solution approaches. This is
+
+00:06:56.995 --> 00:07:00.295
+something about the discovery of
+
+00:06:58.495 --> 00:07:02.195
+multi-agents where you have them all try
+
+00:07:00.295 --> 00:07:04.895
+out different paths. It has to do with
+
+00:07:02.195 --> 00:07:06.695
+the parallel execution as well. But
+
+00:07:04.895 --> 00:07:08.095
+essentially multiple agents provide more
+
+00:07:06.695 --> 00:07:09.795
+ways to distribute the work,
+
+00:07:08.095 --> 00:07:12.195
+information, and responsibility across
+
+00:07:09.795 --> 00:07:13.595
+the system. We have a question. Yeah.
+
+00:07:12.195 --> 00:07:16.095
+>> Last week we talked about like design
+
+00:07:13.595 --> 00:07:18.195
+patterns of agentic systems. A lot of
+
+00:07:16.095 --> 00:07:20.695
+this stuff have like parallelization and
+
+00:07:18.195 --> 00:07:22.195
+orchestration and that sort of thing.
+
+00:07:20.695 --> 00:07:23.495
+As
+
+00:07:22.195 --> 00:07:24.795
+So what would you How would you describe
+
+00:07:23.495 --> 00:07:28.095
+the difference between like agentic
+
+00:07:24.795 --> 00:07:29.795
+system with parallel execution versus
+
+00:07:28.095 --> 00:07:29.995
+multi-agent system and parallel
+
+00:07:29.795 --> 00:07:31.495
+execution?
+
+00:07:29.995 --> 00:07:32.895
+>> Yeah, it's a very good question. The
+
+00:07:31.495 --> 00:07:35.795
+question is like in the past we talked
+
+00:07:32.895 --> 00:07:37.995
+about parallelization as a component of
+
+00:07:35.795 --> 00:07:40.295
+an agent system. Now we're talking again
+
+00:07:37.995 --> 00:07:41.495
+about parallel execution as a part of a
+
+00:07:40.295 --> 00:07:43.195
+multi-agent system. Like what is the
+
+00:07:41.495 --> 00:07:45.895
+distinction essentially?
+
+00:07:43.195 --> 00:07:49.195
+I think this is this is a bit fuzzy, but
+
+00:07:45.895 --> 00:07:52.095
+my own definition is that you have a
+
+00:07:49.195 --> 00:07:54.495
+kind of main thread of execution in an
+
+00:07:52.095 --> 00:07:56.395
+agent which is like calling tools that
+
+00:07:54.495 --> 00:07:57.995
+can be executed in parallel or maybe
+
+00:07:56.395 --> 00:08:00.395
+like you can make a single call to
+
+00:07:57.995 --> 00:08:04.395
+another model as a part of a parallel
+
+00:08:00.395 --> 00:08:06.895
+execution. But if the control flow is in
+
+00:08:04.395 --> 00:08:08.597
+multiple places at once, then it then I
+
+00:08:06.895 --> 00:08:09.797
+see it as switching from a single agent
+
+00:08:08.597 --> 00:08:11.697
+system to a multi-agent system. So you
+
+00:08:09.797 --> 00:08:13.197
+can imagine there's one context window
+
+00:08:11.697 --> 00:08:14.997
+that the single agent has and it can
+
+00:08:13.197 --> 00:08:17.797
+dispatch multiple parallel workers and
+
+00:08:14.997 --> 00:08:19.697
+stuff, but it has this one sort of
+
+00:08:17.797 --> 00:08:21.197
+frame of reference and this is like what
+
+00:08:19.697 --> 00:08:23.397
+it's operating on. The multi-agent
+
+00:08:21.197 --> 00:08:25.497
+system, there's several different like
+
+00:08:23.397 --> 00:08:27.897
+agents all operating in parallel.
+
+00:08:25.497 --> 00:08:29.597
+Although I think this is like kind of a
+
+00:08:27.897 --> 00:08:30.997
+blurred line a little bit. It is a good
+
+00:08:29.597 --> 00:08:33.997
+question though, yeah.
+
+00:08:30.997 --> 00:08:35.697
+Um, are there questions? Yes.
+
+00:08:33.997 --> 00:08:37.097
+>> Um, communication [clears throat]
+
+00:08:35.697 --> 00:08:40.097
+between
+
+00:08:37.097 --> 00:08:41.497
+agents in multi-agent systems like
+
+00:08:40.097 --> 00:08:44.497
+as they're
+
+00:08:41.497 --> 00:08:45.997
+parallelized and one learns something
+
+00:08:44.497 --> 00:08:47.897
+that could be useful to the others.
+
+00:08:45.997 --> 00:08:49.397
+>> Yeah, the question is like when multiple
+
+00:08:47.897 --> 00:08:50.497
+agents are working in parallel and one
+
+00:08:49.397 --> 00:08:51.997
+learns something that could be useful to
+
+00:08:50.497 --> 00:08:53.897
+the others, how do they communicate that
+
+00:08:51.997 --> 00:08:55.197
+essentially? Um, we'll have a whole
+
+00:08:53.897 --> 00:08:56.397
+section on electron communication, so
+
+00:08:55.197 --> 00:09:00.097
+I'll get to that. But good question,
+
+00:08:56.397 --> 00:09:02.097
+yeah. Uh, any other questions?
+
+00:09:00.097 --> 00:09:04.197
+Cool. Uh, I also want to talk about some
+
+00:09:02.097 --> 00:09:05.797
+drawbacks of multi-agent systems, so you
+
+00:09:04.197 --> 00:09:08.197
+shouldn't always rely on multi-agent
+
+00:09:05.797 --> 00:09:10.197
+systems uh for your tasks. For one,
+
+00:09:08.197 --> 00:09:12.497
+there's coordination overhead, so
+
+00:09:10.197 --> 00:09:15.397
+delegating tasks, messaging between
+
+00:09:12.497 --> 00:09:18.097
+agents, um and integrating the results
+
+00:09:15.397 --> 00:09:20.397
+of multiple agent workers consumes time
+
+00:09:18.097 --> 00:09:22.097
+and tokens. Um, there's also information
+
+00:09:20.397 --> 00:09:23.697
+loss because like I said, there's
+
+00:09:22.097 --> 00:09:26.997
+isolated context windows for each of
+
+00:09:23.697 --> 00:09:28.397
+these agents. Um, and so uh
+
+00:09:26.997 --> 00:09:29.597
+one agent when it's handing off to
+
+00:09:28.397 --> 00:09:31.497
+another agent and saying like this is
+
+00:09:29.597 --> 00:09:33.297
+the work that I did, uh you might lose
+
+00:09:31.497 --> 00:09:35.597
+some of the context that that agent
+
+00:09:33.297 --> 00:09:37.397
+obtained to complete the task. Um,
+
+00:09:35.597 --> 00:09:39.797
+there's also conflicting actions, so
+
+00:09:37.397 --> 00:09:41.697
+agents can duplicate the work uh that
+
+00:09:39.797 --> 00:09:43.497
+another agent is doing. Um, they can
+
+00:09:41.697 --> 00:09:44.697
+violate commitments, like if one agent
+
+00:09:43.497 --> 00:09:46.697
+says I'm only going to modify these
+
+00:09:44.697 --> 00:09:48.697
+files uh and then it goes and modifies
+
+00:09:46.697 --> 00:09:50.397
+more files, now you have to have some
+
+00:09:48.697 --> 00:09:52.497
+merge conflict and resolution and so
+
+00:09:50.397 --> 00:09:55.297
+this is more work that your system has
+
+00:09:52.497 --> 00:09:57.097
+to account for. Um, error propagation.
+
+00:09:55.297 --> 00:09:58.997
+Uh, if one agent is doing something like
+
+00:09:57.097 --> 00:10:00.097
+researching something online and it
+
+00:09:58.997 --> 00:10:01.597
+comes back and it's like, "Here's my
+
+00:10:00.097 --> 00:10:04.497
+report," and it hands that off to
+
+00:10:01.597 --> 00:10:05.597
+another agent, uh, then that agent is
+
+00:10:04.497 --> 00:10:07.197
+potentially going to take that at face
+
+00:10:05.597 --> 00:10:08.397
+value that this report is correct; but
+
+00:10:07.197 --> 00:10:10.097
+if it made a mistake when doing that
+
+00:10:08.397 --> 00:10:11.698
+research, now it's poisoning more of the
+
+00:10:10.097 --> 00:10:14.398
+stream. Uh so there's also a lot more to
+
+00:10:11.698 --> 00:10:15.498
+debug in a multi-agent system. And uh
+
+00:10:14.398 --> 00:10:17.998
+the last point is engineering
+
+00:10:15.498 --> 00:10:20.298
+complexity. So by adding more roles,
+
+00:10:17.998 --> 00:10:21.898
+prompts, interfaces, and interactions,
+
+00:10:20.298 --> 00:10:23.898
+there's just a lot more to maintain and
+
+00:10:21.898 --> 00:10:25.998
+debug. Uh becomes a harder system to
+
+00:10:23.898 --> 00:10:28.398
+build. So I would say collaboration
+
+00:10:25.998 --> 00:10:29.898
+helps uh when its benefits outweigh the
+
+00:10:28.398 --> 00:10:31.698
+coordination costs and so you have to
+
+00:10:29.898 --> 00:10:36.098
+measure these things.
+
+00:10:31.698 --> 00:10:38.298
+Um so uh one uh quick note on this uh
+
+00:10:36.098 --> 00:10:40.498
+kind of making this point of drawbacks
+
+00:10:38.298 --> 00:10:42.898
+uh is there's this uh report uh which is
+
+00:10:40.498 --> 00:10:45.498
+a Google paper um towards a science of
+
+00:10:42.898 --> 00:10:47.398
+scaling agent systems. Uh and one of
+
+00:10:45.498 --> 00:10:49.598
+their kind of headline findings in this
+
+00:10:47.398 --> 00:10:51.298
+was that sometimes single agent systems
+
+00:10:49.598 --> 00:10:52.598
+outperform multi-agent systems. So we'll
+
+00:10:51.298 --> 00:10:54.098
+talk about all these architectures at
+
+00:10:52.598 --> 00:10:56.498
+the bottom uh centralized,
+
+00:10:54.098 --> 00:10:59.198
+decentralized, independent, hybrid uh in
+
+00:10:56.498 --> 00:11:02.498
+a bit. But the kind of like takeaway
+
+00:10:59.198 --> 00:11:04.698
+headline here uh is when you look at uh
+
+00:11:02.498 --> 00:11:07.298
+the circle which is a single agent
+
+00:11:04.698 --> 00:11:09.098
+system solving some of these tasks um
+
+00:11:07.298 --> 00:11:11.698
+versus multi-agent systems and this is
+
+00:11:09.098 --> 00:11:14.498
+just a a compilation of agentic tasks.
+
+00:11:11.698 --> 00:11:17.398
+Uh they found for like the GPT models
+
+00:11:14.498 --> 00:11:19.198
+GPT-5 the full scale model uh it did
+
+00:11:17.398 --> 00:11:21.598
+help to do some decentralized agent
+
+00:11:19.198 --> 00:11:23.298
+swarm. Uh but for both Gemini and Claude
+
+00:11:21.598 --> 00:11:25.498
+they found that just having a single
+
+00:11:23.298 --> 00:11:27.398
+agent uh when you're looking at the most
+
+00:11:25.498 --> 00:11:29.098
+capable models in each of these families
+
+00:11:27.398 --> 00:11:30.798
+and this this is a little bit older
+
+00:11:29.098 --> 00:11:33.698
+models uh to be fair and somewhat
+
+00:11:30.798 --> 00:11:34.998
+smaller like Sonnet 4.5. Um but they
+
+00:11:33.698 --> 00:11:36.398
+were finding that it degraded
+
+00:11:34.998 --> 00:11:38.398
+performance to use multi-agent
+
+00:11:36.398 --> 00:11:40.298
+approaches. Um so
+
+00:11:38.398 --> 00:11:42.598
+basically the headline here I just want
+
+00:11:40.298 --> 00:11:44.498
+to say is like multi-agents can help.
+
+00:11:42.598 --> 00:11:45.898
+They don't always help. So you should
+
+00:11:44.498 --> 00:11:47.298
+kind of tune it to your task and figure
+
+00:11:45.898 --> 00:11:48.798
+out when to use it. And I do have a
+
+00:11:47.298 --> 00:11:50.398
+slide here. When when should you use a
+
+00:11:48.798 --> 00:11:52.398
+single agent system versus a multi-agent
+
+00:11:50.398 --> 00:11:54.498
+system? Uh you should prefer a single
+
+00:11:52.398 --> 00:11:56.898
+agent system when the steps are highly
+
+00:11:54.498 --> 00:11:58.598
+dependent on one another. So if you have
+
+00:11:56.898 --> 00:11:59.798
+like a sequential thing where you have
+
+00:11:58.598 --> 00:12:01.598
+to do one thing then the next then the
+
+00:11:59.798 --> 00:12:03.398
+next it's probably helpful just to keep
+
+00:12:01.598 --> 00:12:05.298
+the context and just keep working on it
+
+00:12:03.398 --> 00:12:06.698
+with a single agent. Uh if the work is
+
+00:12:05.298 --> 00:12:08.898
+tightly coupled and you're just
+
+00:12:06.698 --> 00:12:10.798
+modifying like maybe one function or
+
+00:12:08.898 --> 00:12:12.199
+something in a file uh then it's going
+
+00:12:10.798 --> 00:12:13.899
+to be a real mess if you have a bunch
+
+00:12:12.199 --> 00:12:16.599
+agents trying to manipulate that same
+
+00:12:13.899 --> 00:12:18.799
+function at the same time. Um uh and
+
+00:12:16.599 --> 00:12:20.699
+also if one agent already meets your
+
+00:12:18.799 --> 00:12:22.199
+your standards, you set some goals of
+
+00:12:20.699 --> 00:12:24.499
+like this is the quality I want to
+
+00:12:22.199 --> 00:12:26.399
+achieve, the accuracy, cost, latency,
+
+00:12:24.499 --> 00:12:27.699
+one agent already does it, then you're
+
+00:12:26.399 --> 00:12:30.099
+really just adding complexity by
+
+00:12:27.699 --> 00:12:32.099
+building a multi-agent system. Um but
+
+00:12:30.099 --> 00:12:34.499
+you should try a multi-agent system when
+
+00:12:32.099 --> 00:12:36.299
+you can parallelize subtasks and make
+
+00:12:34.499 --> 00:12:39.099
+progress with just intermediate
+
+00:12:36.299 --> 00:12:40.599
+synchronization. Um when the information
+
+00:12:39.099 --> 00:12:43.499
+can be divided into these focused
+
+00:12:40.599 --> 00:12:45.999
+contexts uh and you can separate work
+
+00:12:43.499 --> 00:12:48.199
+amongst multiple agents uh and that
+
+00:12:45.999 --> 00:12:49.499
+agents can own separate contributions.
+
+00:12:48.199 --> 00:12:51.099
+So really a lot of these are kind of
+
+00:12:49.499 --> 00:12:52.999
+saying and the last one is parallel
+
+00:12:51.099 --> 00:12:55.599
+work. This is all saying that like if
+
+00:12:52.999 --> 00:12:57.699
+you can divide up the work into units
+
+00:12:55.599 --> 00:12:58.899
+that each agent can work on, that's when
+
+00:12:57.699 --> 00:13:00.299
+it becomes more useful to use a
+
+00:12:58.899 --> 00:13:02.299
+multi-agent system. So the
+
+00:13:00.299 --> 00:13:04.499
+recommendation here is to start with a
+
+00:13:02.299 --> 00:13:06.699
+strong single agent baseline and then
+
+00:13:04.499 --> 00:13:08.599
+you can add agents for some purpose and
+
+00:13:06.699 --> 00:13:10.299
+measure if the contribution is valuable.
+
+00:13:08.599 --> 00:13:12.099
+So set up your evals, make sure you have
+
+00:13:10.299 --> 00:13:14.499
+a good infrastructure for that and then
+
+00:13:12.099 --> 00:13:16.599
+you can see if it makes sense to expand
+
+00:13:14.499 --> 00:13:18.099
+to a multi-agent system or you know you
+
+00:13:16.599 --> 00:13:19.099
+know that you can parallelize a lot of
+
+00:13:18.099 --> 00:13:22.399
+the work.
+
+00:13:19.099 --> 00:13:23.399
+Any questions about this?
+
+00:13:22.399 --> 00:13:25.399
+Yeah.
+
+00:13:23.399 --> 00:13:27.399
+>> Can this decision like do you think it
+
+00:13:25.399 --> 00:13:29.299
+will be handled by the model itself in
+
+00:13:27.399 --> 00:13:30.499
+the future? Like you can have like like
+
+00:13:29.299 --> 00:13:32.299
+agents like you have like an
+
+00:13:30.499 --> 00:13:34.699
+orchestrator and then you define a task
+
+00:13:32.299 --> 00:13:36.299
+and then the model selects whether you
+
+00:13:34.699 --> 00:13:36.699
+should like launch like sub agents or
+
+00:13:36.299 --> 00:13:37.999
+not.
+
+00:13:36.699 --> 00:13:39.399
+>> Yeah, this is a good question. It's like
+
+00:13:37.999 --> 00:13:41.099
+will this be handled by the model in the
+
+00:13:39.399 --> 00:13:43.499
+future? I think we are seeing things
+
+00:13:41.099 --> 00:13:45.699
+moving in this direction a bit like uh
+
+00:13:43.499 --> 00:13:47.399
+definitely Claude can launch like sub
+
+00:13:45.699 --> 00:13:49.399
+agent workers when you're in Claude Code
+
+00:13:47.399 --> 00:13:51.099
+and stuff like that to do a task. I find
+
+00:13:49.399 --> 00:13:53.399
+today at least you usually have to tell
+
+00:13:51.099 --> 00:13:55.699
+it like launch a bunch of sub agents to
+
+00:13:53.399 --> 00:13:57.199
+work on this. Uh I haven't seen it like
+
+00:13:55.699 --> 00:13:58.899
+sort of doing it on its own, but I I
+
+00:13:57.199 --> 00:14:00.499
+think this is like a direction we're
+
+00:13:58.899 --> 00:14:02.099
+heading for sure. Is like if we can get
+
+00:14:00.499 --> 00:14:04.199
+this architecture right, it can be
+
+00:14:02.099 --> 00:14:05.099
+something that's automated. Yeah, good
+
+00:14:04.199 --> 00:14:08.099
+question.
+
+00:14:05.099 --> 00:14:09.899
+Uh any other questions?
+
+00:14:08.099 --> 00:14:12.099
+Yes.
+
+00:14:09.899 --> 00:14:12.699
+>> Like reducing costs and like adding more
+
+00:14:12.099 --> 00:14:13.399
+agents.
+
+00:14:12.699 --> 00:14:14.999
+>> Yeah.
+
+00:14:13.399 --> 00:14:20.099
+>> Every agent might need to remove the
+
+00:14:14.999 --> 00:14:20.099
+same application and the context and
+
+00:14:23.201 --> 00:14:26.301
+>> Yeah.
+
+00:14:25.264 --> 00:14:28.701
+[clears throat] Yeah, the question is
+
+00:14:26.301 --> 00:14:31.001
+about cost of multi-agents. Almost
+
+00:14:28.701 --> 00:14:32.101
+always multi-agent systems cost more
+
+00:14:31.001 --> 00:14:34.701
+than single agent systems. I have a
+
+00:14:32.101 --> 00:14:36.801
+slide on this in a moment. But yeah, you
+
+00:14:34.701 --> 00:14:38.501
+basically have to like you're charged
+
+00:14:36.801 --> 00:14:40.601
+for every time you load this whole
+
+00:14:38.501 --> 00:14:43.101
+system prompt into context for a new
+
+00:14:40.601 --> 00:14:44.801
+agent and stuff like that. So and then
+
+00:14:43.101 --> 00:14:46.701
+they have to research through your files
+
+00:14:44.801 --> 00:14:48.301
+and figure out everything. So
+
+00:14:46.701 --> 00:14:49.601
+almost without fail. I know this slide
+
+00:14:48.301 --> 00:14:51.501
+says like oh, if you haven't met your
+
+00:14:49.601 --> 00:14:52.501
+cost goals with a single agent, maybe
+
+00:14:51.501 --> 00:14:53.901
+that's a little bit of a confusing
+
+00:14:52.501 --> 00:14:56.101
+phrasing because then multi-agent
+
+00:14:53.901 --> 00:14:58.801
+probably isn't the answer for you. Yeah,
+
+00:14:56.101 --> 00:15:00.801
+it's it's typically a lot more expensive
+
+00:14:58.801 --> 00:15:04.001
+when you do use multi-agents. Yeah, good
+
+00:15:00.801 --> 00:15:04.001
+question. Any other questions?
+
+00:15:04.101 --> 00:15:08.901
+Cool. Then I'm going to do a quick
+
+00:15:06.301 --> 00:15:10.401
+comparison slide. So
+
+00:15:08.901 --> 00:15:12.901
+single agent systems and multi-agent
+
+00:15:10.401 --> 00:15:14.901
+systems. So the task fit. Single agent
+
+00:15:12.901 --> 00:15:16.401
+systems are useful mostly for tightly
+
+00:15:14.901 --> 00:15:18.101
+connected decisions where requiring a
+
+00:15:16.401 --> 00:15:19.501
+shared context, whereas if you can
+
+00:15:18.101 --> 00:15:21.701
+separate all into these different
+
+00:15:19.501 --> 00:15:23.801
+subtasks, that's a good case for
+
+00:15:21.701 --> 00:15:26.401
+multi-agent system.
+
+00:15:23.801 --> 00:15:28.801
+When you need to organize the context
+
+00:15:26.401 --> 00:15:30.701
+and and manage it within one agent loop,
+
+00:15:28.801 --> 00:15:33.001
+you should use a single agent system.
+
+00:15:30.701 --> 00:15:35.201
+But if you can have specific contexts
+
+00:15:33.001 --> 00:15:36.901
+for specific goals, then you can use a
+
+00:15:35.201 --> 00:15:38.601
+multi-agent system.
+
+00:15:36.901 --> 00:15:40.801
+For specialization,
+
+00:15:38.601 --> 00:15:42.501
+in a single agent system, one agent has
+
+00:15:40.801 --> 00:15:44.401
+to use switch strategies and use
+
+00:15:42.501 --> 00:15:45.901
+different tools. So like if you have a
+
+00:15:44.401 --> 00:15:47.701
+task that's like I need to make a
+
+00:15:45.901 --> 00:15:48.901
+design, I need to implement, I need to
+
+00:15:47.701 --> 00:15:50.801
+test,
+
+00:15:48.901 --> 00:15:52.501
+one agent has to use all of the tools to
+
+00:15:50.801 --> 00:15:54.801
+go through and do that. Whereas in a
+
+00:15:52.501 --> 00:15:56.301
+multi-agent system, you can have a
+
+00:15:54.801 --> 00:15:57.801
+specialized set of tools that's like:
+
+00:15:56.301 --> 00:15:59.801
+these are my design tools, these are my
+
+00:15:57.801 --> 00:16:02.301
+execution tools, these are my testing
+
+00:15:59.801 --> 00:16:04.701
+tools; and you can have, you can sort of
+
+00:16:02.301 --> 00:16:06.101
+isolate what agents are capable of, if
+
+00:16:04.701 --> 00:16:07.101
+that's what makes sense to do for your
+
+00:16:06.101 --> 00:16:09.101
+task.
+
+00:16:07.101 --> 00:16:11.001
+For parallelism, you can execute
+
+00:16:09.101 --> 00:16:12.501
+independent tool tool calls concurrently
+
+00:16:11.001 --> 00:16:14.601
+in a single agent system, whereas you
+
+00:16:12.501 --> 00:16:16.401
+can have entire workflows concurrent in
+
+00:16:14.601 --> 00:16:18.802
+a multi-agent system.
+
+00:16:16.401 --> 00:16:20.502
+And finally, with coordination and cost,
+
+00:16:18.802 --> 00:16:22.502
+single agent systems have, you know,
+
+00:16:20.502 --> 00:16:23.702
+fewer handoff and coordination costs
+
+00:16:22.502 --> 00:16:25.402
+because it's really just that one
+
+00:16:23.702 --> 00:16:27.702
+conversation thread that maybe has
+
+00:16:25.402 --> 00:16:29.702
+branching parts, but it all is unified
+
+00:16:27.702 --> 00:16:31.502
+under this one main conversation thread,
+
+00:16:29.702 --> 00:16:33.502
+whereas multi-agent systems will have to
+
+00:16:31.502 --> 00:16:35.202
+worry about messaging, synchronization,
+
+00:16:33.502 --> 00:16:38.002
+integration, all of these things that
+
+00:16:35.202 --> 00:16:41.802
+make it more expensive.
+
+00:16:38.002 --> 00:16:42.802
+So that is the last slide I had there.
+
+00:16:41.802 --> 00:16:44.202
+The next thing we're going to talk about
+
+00:16:42.802 --> 00:16:46.102
+is orchestration patterns. But any
+
+00:16:44.202 --> 00:16:48.302
+questions about the comparison between a
+
+00:16:46.102 --> 00:16:50.202
+single agent and multi-agent system
+
+00:16:48.302 --> 00:16:52.702
+and maybe when you would try to use one
+
+00:16:50.202 --> 00:16:52.702
+or the other?
+
+00:16:53.502 --> 00:16:57.002
+Cool. Then we're going to talk about
+
+00:16:55.402 --> 00:16:58.402
+orchestration patterns. There will be
+
+00:16:57.002 --> 00:17:00.002
+parallels to some of the things we
+
+00:16:58.402 --> 00:17:01.402
+talked about within single agent systems
+
+00:17:00.002 --> 00:17:02.402
+and workflows,
+
+00:17:01.402 --> 00:17:03.802
+but
+
+00:17:02.402 --> 00:17:05.202
+the kind of difference is like in each
+
+00:17:03.802 --> 00:17:07.802
+of these instances you can imagine each
+
+00:17:05.202 --> 00:17:10.202
+of these individual agents has its own
+
+00:17:07.802 --> 00:17:12.602
+memory and context and all of the things
+
+00:17:10.202 --> 00:17:13.702
+we've been discussing. So here are the
+
+00:17:12.602 --> 00:17:15.802
+four that we're going to talk about,
+
+00:17:13.702 --> 00:17:18.001
+independent, centralized, decentralized,
+
+00:17:15.802 --> 00:17:20.001
+and hybrid, and I'll go into detail
+
+00:17:18.001 --> 00:17:21.702
+about what each of these is.
+
+00:17:20.001 --> 00:17:23.001
+First thing is independent, and this is
+
+00:17:21.702 --> 00:17:24.501
+maybe the first way that people are
+
+00:17:23.001 --> 00:17:25.802
+starting to think of multi-agent
+
+00:17:24.501 --> 00:17:27.902
+systems.
+
+00:17:25.802 --> 00:17:30.002
+So in this case, this is very simple.
+
+00:17:27.902 --> 00:17:31.902
+You just have a task, you give it to a
+
+00:17:30.002 --> 00:17:33.502
+bunch of different agents,
+
+00:17:31.902 --> 00:17:35.702
+and then you have them all work on this
+
+00:17:33.502 --> 00:17:37.602
+task. They aren't able to communicate
+
+00:17:35.702 --> 00:17:39.302
+with one another, but then at the end
+
+00:17:37.602 --> 00:17:42.002
+you do some sort of aggregation of the
+
+00:17:39.302 --> 00:17:44.102
+work that they did. So you might, one
+
+00:17:42.002 --> 00:17:47.502
+instance of this that was very popular
+
+00:17:44.102 --> 00:17:49.502
+around 2023 for instance is defining
+
+00:17:47.502 --> 00:17:51.502
+like roles for each of your agents. So
+
+00:17:49.502 --> 00:17:52.802
+this is a lawyer agent, this is a doctor
+
+00:17:51.502 --> 00:17:55.302
+agent or whatever, and then you have
+
+00:17:52.802 --> 00:17:56.802
+them actually try to like
+
+00:17:55.302 --> 00:17:57.802
+describe in the system prompt the way
+
+00:17:56.802 --> 00:18:00.502
+you should be thinking about this
+
+00:17:57.802 --> 00:18:02.102
+problem. Maybe a more applicable example
+
+00:18:00.502 --> 00:18:03.702
+because I don't know necessarily what
+
+00:18:02.102 --> 00:18:05.502
+task you'd have like a doctor agent and
+
+00:18:03.702 --> 00:18:09.002
+a lawyer agent working on is like, maybe
+
+00:18:05.502 --> 00:18:10.702
+one is like: "You are a product manager
+
+00:18:09.002 --> 00:18:13.102
+and you are an engineer," and this, and
+
+00:18:10.702 --> 00:18:14.702
+you give it a product review document
+
+00:18:13.102 --> 00:18:16.302
+and says like, "Review the document,"
+
+00:18:14.702 --> 00:18:18.502
+and stuff like that. You have them all
+
+00:18:16.302 --> 00:18:20.002
+have their own unique perspectives.
+
+00:18:18.502 --> 00:18:22.103
+Then you have a final step that selects
+
+00:18:20.002 --> 00:18:23.403
+among their outputs. Um, and the
+
+00:18:22.103 --> 00:18:25.603
+tradeoff here is like you have this
+
+00:18:23.403 --> 00:18:27.703
+parallel work, uh, but the agents aren't
+
+00:18:25.603 --> 00:18:29.303
+able to communicate with one another on
+
+00:18:27.703 --> 00:18:32.303
+what they're doing or how they're doing
+
+00:18:29.303 --> 00:18:33.903
+this review. So, uh, you don't benefit
+
+00:18:32.303 --> 00:18:35.703
+from at least the communication that
+
+00:18:33.903 --> 00:18:37.203
+could happen from the cross pollination
+
+00:18:35.703 --> 00:18:39.303
+of these perspectives.
+
+00:18:37.203 --> 00:18:41.103
+Um, the next one is an orchestrator
+
+00:18:39.303 --> 00:18:42.903
+pattern, and this is most similar to
+
+00:18:41.103 --> 00:18:45.003
+what we were talking about with like,
+
+00:18:42.903 --> 00:18:48.103
+uh, maybe this is the the the future we
+
+00:18:45.003 --> 00:18:50.003
+see of like a single orchestrator agent
+
+00:18:48.103 --> 00:18:52.103
+dispatches a bunch of different workers.
+
+00:18:50.003 --> 00:18:53.703
+Uh, this is also something that can be
+
+00:18:52.103 --> 00:18:55.103
+incorporated in the orchestrator workers
+
+00:18:53.703 --> 00:18:57.803
+pattern that we talked about in single
+
+00:18:55.103 --> 00:18:59.903
+agent systems. So, there is this sort of
+
+00:18:57.803 --> 00:19:01.503
+fuzziness here, uh, but here the idea is
+
+00:18:59.903 --> 00:19:04.403
+an orchestrator divides the task and
+
+00:19:01.503 --> 00:19:07.103
+assigns work to specialized agents. Um,
+
+00:19:04.403 --> 00:19:08.903
+and I think that potentially the the
+
+00:19:07.103 --> 00:19:11.203
+main distinction is usually if you just
+
+00:19:08.903 --> 00:19:13.103
+have a in the single agent system,
+
+00:19:11.203 --> 00:19:15.803
+usually it's like maybe dispatching
+
+00:19:13.103 --> 00:19:18.803
+simple tasks to to each of these
+
+00:19:15.803 --> 00:19:20.803
+individual workers. Um, whereas in the
+
+00:19:18.803 --> 00:19:22.803
+multi agent system maybe this is all
+
+00:19:20.803 --> 00:19:24.103
+just sort of a pedantic distinction but
+
+00:19:22.803 --> 00:19:25.803
+the orchestrator agent might have like
+
+00:19:24.103 --> 00:19:28.303
+really high level goals like "optimize
+
+00:19:25.803 --> 00:19:30.103
+the compiler to run faster," and you
+
+00:19:28.303 --> 00:19:31.603
+give that to an agent, and then it just
+
+00:19:30.103 --> 00:19:32.703
+figures out how it has to do that,
+
+00:19:31.603 --> 00:19:33.803
+versus something where it's like, you
+
+00:19:32.703 --> 00:19:35.903
+know, "I'm going to give you a very
+
+00:19:33.803 --> 00:19:37.503
+specific task to do, but I'm kind of
+
+00:19:35.903 --> 00:19:39.303
+running the main work stream." Um, but
+
+00:19:37.503 --> 00:19:40.803
+here workers return the results, the
+
+00:19:39.303 --> 00:19:42.903
+orchestrator then decides what happens
+
+00:19:40.803 --> 00:19:44.303
+next and kind of maintains the main
+
+00:19:42.903 --> 00:19:47.003
+control flow.
+
+00:19:44.303 --> 00:19:48.703
+Um, the central oversight simplifies
+
+00:19:47.003 --> 00:19:50.003
+coordination, but uh, the orchestrator
+
+00:19:48.703 --> 00:19:51.803
+can also become a bottleneck, and I'll
+
+00:19:50.003 --> 00:19:53.903
+show this in a bit where we have some
+
+00:19:51.803 --> 00:19:55.703
+results showing that sometimes
+
+00:19:53.903 --> 00:19:57.203
+completely decentralized agent swarms
+
+00:19:55.703 --> 00:19:58.703
+are better than this orchestrator worker
+
+00:19:57.203 --> 00:20:00.603
+pattern.
+
+00:19:58.703 --> 00:20:03.303
+Um, the next one is a decentralized
+
+00:20:00.603 --> 00:20:05.103
+swarm, and so in this instance, uh, you
+
+00:20:03.303 --> 00:20:07.303
+essentially have some sort of shared
+
+00:20:05.103 --> 00:20:09.203
+state tracking, which is not necessarily
+
+00:20:07.303 --> 00:20:11.503
+an agent itself, uh, but it could be
+
+00:20:09.203 --> 00:20:12.703
+something like a to-do list as a
+
+00:20:11.503 --> 00:20:14.903
+simplest form, and we'll talk about
+
+00:20:12.703 --> 00:20:17.003
+that: a task ledger. Uh, it could be
+
+00:20:14.903 --> 00:20:18.303
+like a repository that has a bunch of
+
+00:20:17.003 --> 00:20:20.703
+uh, bugs in it, and they all have to
+
+00:20:18.303 --> 00:20:21.803
+claim work out of this repository. Uh,
+
+00:20:20.703 --> 00:20:24.105
+it could be something where a bunch of
+
+00:20:21.803 --> 00:20:26.605
+test cases fail. Uh, and so all of the
+
+00:20:24.105 --> 00:20:28.905
+worker agents in this instance pull from
+
+00:20:26.605 --> 00:20:30.205
+this shared state and decide what
+
+00:20:28.905 --> 00:20:32.705
+they're going to work on and can talk
+
+00:20:30.205 --> 00:20:34.805
+with one another and collaborate to
+
+00:20:32.705 --> 00:20:38.005
+complete a broader task.
+
+00:20:34.805 --> 00:20:40.105
+And so agents can also spawn sub agents.
+
+00:20:38.005 --> 00:20:41.505
+This gets very very
+
+00:20:40.105 --> 00:20:43.305
+I guess complicated and hard to track
+
+00:20:41.505 --> 00:20:44.705
+really quick. But agents can all
+
+00:20:43.305 --> 00:20:46.705
+communicate through some sort of shared
+
+00:20:44.705 --> 00:20:48.205
+message board and have all-to-all
+
+00:20:46.705 --> 00:20:50.505
+communication.
+
+00:20:48.205 --> 00:20:52.105
+And this is good for large independent
+
+00:20:50.505 --> 00:20:54.205
+exploration and discovery at scale or
+
+00:20:52.105 --> 00:20:55.805
+really tackling like major major
+
+00:20:54.205 --> 00:20:57.405
+projects.
+
+00:20:55.805 --> 00:20:59.905
+And then the last one
+
+00:20:57.405 --> 00:21:01.305
+last pattern we'll talk about is a
+
+00:20:59.905 --> 00:21:02.405
+hybrid
+
+00:21:01.305 --> 00:21:04.405
+worker
+
+00:21:02.405 --> 00:21:07.305
+where essentially an orchestrator
+
+00:21:04.405 --> 00:21:09.605
+manages the overall task and integrates
+
+00:21:07.305 --> 00:21:11.905
+the results.
+
+00:21:09.605 --> 00:21:14.105
+But then the workers can also exchange
+
+00:21:11.905 --> 00:21:16.205
+information directly when they require
+
+00:21:14.105 --> 00:21:18.405
+coordination. So you can see we add
+
+00:21:16.205 --> 00:21:20.005
+some of these arrows in between the
+
+00:21:18.405 --> 00:21:21.205
+worker agents.
+
+00:21:20.005 --> 00:21:22.605
+And so
+
+00:21:21.205 --> 00:21:24.205
+you have some sort of pattern here where
+
+00:21:22.605 --> 00:21:25.705
+there is like some overarching
+
+00:21:24.205 --> 00:21:27.605
+orchestrator, but then you also do
+
+00:21:25.705 --> 00:21:29.805
+message passing and stuff. So in
+
+00:21:27.605 --> 00:21:31.205
+practice this is like kind of a blend of
+
+00:21:29.805 --> 00:21:33.705
+the other approaches and like real
+
+00:21:31.205 --> 00:21:35.605
+systems might use something like this.
+
+00:21:33.705 --> 00:21:37.705
+So it combines the global oversight with
+
+00:21:35.605 --> 00:21:39.205
+some local flexibility.
+
+00:21:37.705 --> 00:21:41.305
+And here's a quick comparison again
+
+00:21:39.205 --> 00:21:44.205
+across these. So this also comes from
+
+00:21:41.305 --> 00:21:46.305
+that Google paper. But you can see they
+
+00:21:44.205 --> 00:21:48.005
+kind of have this
+
+00:21:46.305 --> 00:21:49.705
+single agent system where just the agent
+
+00:21:48.005 --> 00:21:51.805
+completes the task. Multi-agent
+
+00:21:49.705 --> 00:21:53.005
+independent you have all of these agents
+
+00:21:51.805 --> 00:21:55.205
+work together and then work
+
+00:21:53.005 --> 00:21:57.105
+independently and aggregate them.
+
+00:21:55.205 --> 00:21:59.005
+Decentralized you have all of the agents
+
+00:21:57.105 --> 00:22:01.005
+work independently. And then the way
+
+00:21:59.005 --> 00:22:02.905
+that they collapse the work together in
+
+00:22:01.005 --> 00:22:05.205
+this particular evaluation because they
+
+00:22:02.905 --> 00:22:06.405
+want a single output for their
+
+00:22:05.205 --> 00:22:08.305
+benchmarks is then they just do a
+
+00:22:06.405 --> 00:22:10.705
+majority vote over these.
+
+00:22:08.305 --> 00:22:12.305
+The orchestrator pattern has one agent
+
+00:22:10.705 --> 00:22:14.905
+that delegates work to all of these sub
+
+00:22:12.305 --> 00:22:16.205
+agents. And then finally the hybrid
+
+00:22:14.905 --> 00:22:17.505
+system has the orchestrator, but then
+
+00:22:16.205 --> 00:22:19.505
+all of the sub agents are allowed to
+
+00:22:17.505 --> 00:22:21.205
+talk to one another.
+
+00:22:19.505 --> 00:22:23.405
+And so you can see these are varying in
+
+00:22:21.205 --> 00:22:25.305
+terms of memory complexity,
+
+00:22:23.405 --> 00:22:27.306
+communication overhead. Like this hybrid
+
+00:22:25.305 --> 00:22:29.206
+system has the most communication
+
+00:22:27.306 --> 00:22:31.706
+overhead of any system.
+
+00:22:29.206 --> 00:22:34.506
+And then they all have sort of different
+
+00:22:31.706 --> 00:22:36.106
+expenses and design patterns.
+
+00:22:34.506 --> 00:22:37.506
+Any questions about this? I'll show some
+
+00:22:36.106 --> 00:22:40.106
+results of how they compare these
+
+00:22:37.506 --> 00:22:42.306
+architectures in a second.
+
+00:22:40.106 --> 00:22:42.306
+Yeah.
+
+00:22:43.006 --> 00:22:47.106
+D N N K here. Oh, this is a this is a
+
+00:22:45.906 --> 00:22:50.406
+good question. I think it's like number
+
+00:22:47.106 --> 00:22:51.806
+of agents, the number of like steps. So
+
+00:22:50.406 --> 00:22:53.906
+I think like
+
+00:22:51.806 --> 00:22:57.706
+number of steps to solve a task is one
+
+00:22:53.906 --> 00:23:00.006
+of them. And then I think for
+
+00:22:57.706 --> 00:23:03.506
+that that maybe
+
+00:23:00.006 --> 00:23:05.706
+K. And then I think D might be number of
+
+00:23:03.506 --> 00:23:07.106
+agents or something like that. But it's
+
+00:23:05.706 --> 00:23:08.206
+it's a good question. I actually don't
+
+00:23:07.106 --> 00:23:09.806
+remember off the top of my head, but
+
+00:23:08.206 --> 00:23:12.806
+yeah yeah.
+
+00:23:09.806 --> 00:23:12.806
+Yeah, any other questions?
+
+00:23:14.606 --> 00:23:19.106
+So then the architecture to use depends
+
+00:23:17.706 --> 00:23:21.106
+on your task. So this is one of the
+
+00:23:19.106 --> 00:23:22.506
+first things they find in this report.
+
+00:23:21.106 --> 00:23:26.506
+So you have
+
+00:23:22.506 --> 00:23:27.706
+this finance task where they have like
+
+00:23:26.506 --> 00:23:28.906
+you're you're solving different like
+
+00:23:27.706 --> 00:23:30.606
+financial questions and looking at these
+
+00:23:28.906 --> 00:23:32.106
+finance reports and reporting statistics
+
+00:23:30.606 --> 00:23:34.506
+about them and stuff. And they find that
+
+00:23:32.106 --> 00:23:37.206
+like the decentralized agents seem to
+
+00:23:34.506 --> 00:23:38.906
+work really well on this task and
+
+00:23:37.206 --> 00:23:40.506
+outperform a single agent system. And
+
+00:23:38.906 --> 00:23:42.206
+maybe it's like the way you can look
+
+00:23:40.506 --> 00:23:44.306
+across documents and synthesize the
+
+00:23:42.206 --> 00:23:45.806
+results together seems to benefit really
+
+00:23:44.306 --> 00:23:48.706
+well from there. But then this plan
+
+00:23:45.806 --> 00:23:51.406
+craft which tests like planning and
+
+00:23:48.706 --> 00:23:52.906
+execution of code was like falling apart
+
+00:23:51.406 --> 00:23:54.406
+in their multi-agent systems thing and
+
+00:23:52.906 --> 00:23:56.906
+the single agent was able to keep a lot
+
+00:23:54.406 --> 00:23:58.806
+more coherent context. So the first
+
+00:23:56.906 --> 00:24:00.806
+takeaway is just that
+
+00:23:58.806 --> 00:24:03.106
+the architecture to use depends heavily
+
+00:24:00.806 --> 00:24:05.106
+on the task that you're solving.
+
+00:24:03.106 --> 00:24:06.606
+And then multi-agent architectures vary
+
+00:24:05.106 --> 00:24:08.006
+in cost. So this is what I was talking
+
+00:24:06.606 --> 00:24:10.806
+about about the slide I had coming up
+
+00:24:08.006 --> 00:24:13.306
+about cost structure. So you can see
+
+00:24:10.806 --> 00:24:15.206
+that their hybrid system which had like
+
+00:24:13.306 --> 00:24:17.606
+the most complexity
+
+00:24:15.206 --> 00:24:19.706
+costs also the most to operate all the
+
+00:24:17.606 --> 00:24:21.106
+way to the right here on this cost per
+
+00:24:19.706 --> 00:24:23.606
+experiment.
+
+00:24:21.106 --> 00:24:25.006
+And then on performance, you know, it
+
+00:24:23.606 --> 00:24:26.706
+might match some of the other systems.
+
+00:24:25.006 --> 00:24:28.807
+So this is like a tradeoff. But you can
+
+00:24:26.706 --> 00:24:31.107
+see essentially the pattern is typically
+
+00:24:28.807 --> 00:24:33.507
+single agent is cheapest, then
+
+00:24:31.107 --> 00:24:36.507
+orchestration, uh which would be mass
+
+00:24:33.507 --> 00:24:39.307
+centralized, so the the square. Um and
+
+00:24:36.507 --> 00:24:42.007
+then uh you have swarms, which is like
+
+00:24:39.307 --> 00:24:44.107
+the hybrid or the decentralized, which
+
+00:24:42.007 --> 00:24:46.007
+tend to be the most expensive to run, uh
+
+00:24:44.107 --> 00:24:49.007
+but also in some cases will get you the
+
+00:24:46.007 --> 00:24:53.007
+best performance. So it's a tradeoff.
+
+00:24:49.007 --> 00:24:53.007
+Uh any questions about this?
+
+00:24:54.007 --> 00:24:58.407
+Cool. Then I will talk about dynamic
+
+00:24:55.907 --> 00:25:01.807
+multi-agent architectures. Uh this is
+
+00:24:58.407 --> 00:25:03.707
+maybe just one example of of this idea.
+
+00:25:01.807 --> 00:25:05.207
+I think uh maybe this particular paper
+
+00:25:03.707 --> 00:25:07.207
+has a very interesting idea, but I'm not
+
+00:25:05.207 --> 00:25:10.007
+sure necessarily if this is be will be
+
+00:25:07.207 --> 00:25:11.607
+an idea that sticks around uh long term,
+
+00:25:10.007 --> 00:25:13.107
+but I think like this is mostly to
+
+00:25:11.607 --> 00:25:14.907
+motivate that you can have these sort of
+
+00:25:13.107 --> 00:25:18.507
+dynamic architectures. So this is a
+
+00:25:14.907 --> 00:25:20.507
+paper called Dylan, um which is doing
+
+00:25:18.507 --> 00:25:23.407
+this uh agent team selection. So this
+
+00:25:20.507 --> 00:25:25.207
+is, like I said, popular idea in 2023
+
+00:25:23.407 --> 00:25:27.607
+was that you give agents different
+
+00:25:25.207 --> 00:25:30.307
+perspectives. So you can imagine we have
+
+00:25:27.607 --> 00:25:31.607
+this pool of potential agents, and this
+
+00:25:30.307 --> 00:25:33.507
+is like I was talking about. You might
+
+00:25:31.607 --> 00:25:36.107
+have like an engineer, a doctor, a
+
+00:25:33.507 --> 00:25:38.107
+lawyer, um uh medical specialist, uh
+
+00:25:36.107 --> 00:25:39.507
+insurance, whatever. And you you have
+
+00:25:38.107 --> 00:25:41.307
+all of these pools of different
+
+00:25:39.507 --> 00:25:43.807
+perspectives, and then when we run a
+
+00:25:41.307 --> 00:25:45.807
+task, we ask each of the agents to try
+
+00:25:43.807 --> 00:25:47.907
+to solve the task, and we are actually
+
+00:25:45.807 --> 00:25:49.307
+selecting the team that we think is most
+
+00:25:47.907 --> 00:25:52.407
+valuable, and I'll show you how we do
+
+00:25:49.307 --> 00:25:54.507
+that. And then when a new query comes in
+
+00:25:52.407 --> 00:25:56.307
+from the same domain, then we have a a
+
+00:25:54.507 --> 00:25:57.307
+system of
+
+00:25:56.307 --> 00:26:00.707
+uh aggregating their different
+
+00:25:57.307 --> 00:26:02.807
+perspectives to solve the task. Um so uh
+
+00:26:00.707 --> 00:26:03.907
+the way that they do this is uh I think
+
+00:26:02.807 --> 00:26:05.207
+this is like a somewhat clever
+
+00:26:03.907 --> 00:26:07.307
+algorithm, but like I said, I'm not
+
+00:26:05.207 --> 00:26:09.007
+sure. Like I feel like as we have more
+
+00:26:07.307 --> 00:26:12.107
+capable orchestrators and stuff, this
+
+00:26:09.007 --> 00:26:13.607
+may be not so necessary, but um maybe
+
+00:26:12.107 --> 00:26:15.207
+it'll apply to other ways you might do
+
+00:26:13.607 --> 00:26:17.507
+some selection. So they do this forward
+
+00:26:15.207 --> 00:26:19.107
+pass propagation, and so you can imagine
+
+00:26:17.507 --> 00:26:21.107
+each of these nodes is an agent's
+
+00:26:19.107 --> 00:26:23.907
+attempt to solve a task. So let's say
+
+00:26:21.107 --> 00:26:25.507
+this is like the doctor, lawyer, uh
+
+00:26:23.907 --> 00:26:28.207
+insurance provider, whatever, all of
+
+00:26:25.507 --> 00:26:30.807
+these uh different uh perspectives, and
+
+00:26:28.207 --> 00:26:33.109
+they try to solve the task. Uh and then
+
+00:26:30.807 --> 00:26:35.809
+in the next step, they give all of the
+
+00:26:33.109 --> 00:26:37.809
+prior solutions to each of the agents.
+
+00:26:35.809 --> 00:26:38.909
+Um maybe I don't believe they attribute
+
+00:26:37.809 --> 00:26:40.509
+it. They don't say like this was the
+
+00:26:38.909 --> 00:26:42.409
+lawyer's response. They just say this is
+
+00:26:40.509 --> 00:26:45.109
+the solution that all of our different
+
+00:26:42.409 --> 00:26:46.709
+agents tried. And then they ask it uh
+
+00:26:45.109 --> 00:26:49.409
+like let's say we're at this node here.
+
+00:26:46.709 --> 00:26:51.309
+We ask it based on like these prior
+
+00:26:49.409 --> 00:26:53.109
+results and then what your work you're
+
+00:26:51.309 --> 00:26:55.509
+doing now, give some sort of importance
+
+00:26:53.109 --> 00:26:58.909
+score to all of how each of these prior
+
+00:26:55.509 --> 00:27:00.709
+answers influenced your decision. Um and
+
+00:26:58.909 --> 00:27:03.709
+so they go and they do this forward
+
+00:27:00.709 --> 00:27:06.509
+pass. And then at the end, they have a
+
+00:27:03.709 --> 00:27:07.809
+uh consensus vote where it's like okay,
+
+00:27:06.509 --> 00:27:09.709
+at the end
+
+00:27:07.809 --> 00:27:10.809
+nine out of 10 of our agents agreed on
+
+00:27:09.709 --> 00:27:12.309
+this answer. So we're going to say
+
+00:27:10.809 --> 00:27:13.909
+that's the correct answer. And now we're
+
+00:27:12.309 --> 00:27:16.309
+going to back propagate. And so we're
+
+00:27:13.909 --> 00:27:17.409
+going to say nine out of 10 agents uh
+
+00:27:16.309 --> 00:27:18.509
+said this was the correct answer. So
+
+00:27:17.409 --> 00:27:21.209
+we're going to look at those nine out of
+
+00:27:18.509 --> 00:27:23.209
+10 and say which ones did they say were
+
+00:27:21.209 --> 00:27:24.409
+important to making their decision. And
+
+00:27:23.209 --> 00:27:26.509
+so they do this sort of credit
+
+00:27:24.409 --> 00:27:28.609
+assignment backwards pass. And then they
+
+00:27:26.509 --> 00:27:31.009
+decide which agents they they give them
+
+00:27:28.609 --> 00:27:32.409
+something they call an importance score.
+
+00:27:31.009 --> 00:27:34.109
+And then this is how they decide which
+
+00:27:32.409 --> 00:27:36.509
+were the most influential agents in this
+
+00:27:34.109 --> 00:27:39.209
+team. Um and so they can select like the
+
+00:27:36.509 --> 00:27:40.709
+top two elite agents that most had the
+
+00:27:39.209 --> 00:27:43.709
+the most useful perspective for this
+
+00:27:40.709 --> 00:27:45.509
+domain. Um and then when they're doing a
+
+00:27:43.709 --> 00:27:47.409
+so that's how they select the team. And
+
+00:27:45.509 --> 00:27:50.009
+then when they're doing a forward pass
+
+00:27:47.409 --> 00:27:51.509
+later on uh they can reform the team. So
+
+00:27:50.009 --> 00:27:52.709
+they have like a pool of agents that
+
+00:27:51.509 --> 00:27:55.209
+they think are most useful for this
+
+00:27:52.709 --> 00:27:57.609
+task. Uh and then they have the agents
+
+00:27:55.209 --> 00:27:59.509
+go work on the task, inform each other's
+
+00:27:57.609 --> 00:28:01.909
+solutions, and then they have also an
+
+00:27:59.509 --> 00:28:04.009
+LLM that ranks the solution. So it says
+
+00:28:01.909 --> 00:28:05.309
+like I believe that this solution and
+
+00:28:04.009 --> 00:28:06.909
+this solution and this solution are best
+
+00:28:05.309 --> 00:28:08.809
+and the rest aren't as good. And then
+
+00:28:06.909 --> 00:28:11.009
+they can cut agents out. So you can see
+
+00:28:08.809 --> 00:28:13.009
+here the the blue agent sort of died in
+
+00:28:11.009 --> 00:28:14.809
+this chain uh and it moved on with the
+
+00:28:13.009 --> 00:28:16.509
+other agents. And then they do an early
+
+00:28:14.809 --> 00:28:19.709
+stopping when two thirds of the agents
+
+00:28:16.509 --> 00:28:21.709
+have a consistent answer. Um so this is
+
+00:28:19.709 --> 00:28:23.409
+like I said one instance of like this
+
+00:28:21.709 --> 00:28:25.009
+sort of dynamic architecture where it's
+
+00:28:23.409 --> 00:28:27.509
+like automatically selecting which
+
+00:28:25.009 --> 00:28:30.209
+agents might be useful for a uh team and
+
+00:28:27.509 --> 00:28:32.409
+pruning them and things like that. Um
+
+00:28:30.209 --> 00:28:34.910
+just sort of as a motivating example. I
+
+00:28:32.409 --> 00:28:36.410
+I I wouldn't say that um production
+
+00:28:34.910 --> 00:28:39.010
+agent swarms are using things like this,
+
+00:28:36.410 --> 00:28:41.310
+but it's like interesting to to consider
+
+00:28:39.010 --> 00:28:44.610
+these dynamic architectures. Um so some
+
+00:28:41.310 --> 00:28:46.510
+results here um they find that uh based
+
+00:28:44.610 --> 00:28:48.710
+uh compared to like single agent systems
+
+00:28:46.510 --> 00:28:51.410
+or even other multi-agent systems uh
+
+00:28:48.710 --> 00:28:53.710
+this was getting higher success rate on
+
+00:28:51.410 --> 00:28:55.610
+uh these decision making tasks and doing
+
+00:28:53.710 --> 00:28:57.210
+it in sometimes fewer API calls, at
+
+00:28:55.610 --> 00:29:00.310
+least than some of the other multi-agent
+
+00:28:57.210 --> 00:29:02.210
+systems. Um and so that's that's the
+
+00:29:00.310 --> 00:29:03.510
+idea of this dynamic pattern. Uh so I
+
+00:29:02.210 --> 00:29:05.110
+have one summary slide here on
+
+00:29:03.510 --> 00:29:07.210
+orchestration and then we'll move on to
+
+00:29:05.110 --> 00:29:09.610
+communication. Uh essentially we talked
+
+00:29:07.210 --> 00:29:12.310
+about four core orchestration patterns,
+
+00:29:09.610 --> 00:29:15.010
+independent, centralized, decentralized,
+
+00:29:12.310 --> 00:29:16.610
+and hybrid. Um and it's also possible to
+
+00:29:15.010 --> 00:29:19.310
+build these sort of dynamic domain
+
+00:29:16.610 --> 00:29:21.110
+specific agent teams um and learn the
+
+00:29:19.310 --> 00:29:22.710
+team. Uh so any questions about
+
+00:29:21.110 --> 00:29:24.910
+orchestration before I talk about how
+
+00:29:22.710 --> 00:29:25.410
+multi-agent systems can communicate?
+
+00:29:24.910 --> 00:29:27.510
+Yes.
+
+00:29:25.410 --> 00:29:29.210
+>> The the open AI like swarms and then
+
+00:29:27.510 --> 00:29:32.010
+uses the hybrid?
+
+00:29:29.210 --> 00:29:33.610
+>> Yeah uh good question. Yeah so um the
+
+00:29:32.010 --> 00:29:34.910
+ones that are in the news I think if
+
+00:29:33.610 --> 00:29:36.110
+you're it depends on which one you're
+
+00:29:34.910 --> 00:29:37.910
+talking about. Uh if you're talking
+
+00:29:36.110 --> 00:29:40.010
+about like the hugging face instance for
+
+00:29:37.910 --> 00:29:43.010
+incident for instance, that's actually a
+
+00:29:40.010 --> 00:29:46.210
+decentralized swarm. So by the technical
+
+00:29:43.010 --> 00:29:48.010
+definition of a swarm uh it's like an
+
+00:29:46.210 --> 00:29:50.110
+all-to-all communication with no
+
+00:29:48.010 --> 00:29:52.710
+orchestrator. However, I think in the
+
+00:29:50.110 --> 00:29:54.410
+colloquial use of swarms uh it is like a
+
+00:29:52.710 --> 00:29:55.910
+hybrid system where there may be an
+
+00:29:54.410 --> 00:29:57.910
+orchestrator and then multiple agents
+
+00:29:55.910 --> 00:29:59.610
+and stuff like that. Uh but the hugging
+
+00:29:57.910 --> 00:30:00.810
+face incident in particular was a true
+
+00:29:59.610 --> 00:30:03.310
+swarm because they actually weren't
+
+00:30:00.810 --> 00:30:05.110
+trying to build a multi-agent system in
+
+00:30:03.310 --> 00:30:07.610
+that instance. Uh we'll talk about it a
+
+00:30:05.110 --> 00:30:09.310
+bit, but uh the agents created their own
+
+00:30:07.610 --> 00:30:12.010
+message board and became a multi-agent
+
+00:30:09.310 --> 00:30:14.410
+swarm uh which was not intended. So that
+
+00:30:12.010 --> 00:30:16.110
+one was a very was a true swarm. Um
+
+00:30:14.410 --> 00:30:19.510
+other other we'll talk about the
+
+00:30:16.110 --> 00:30:21.010
+anthropic uh um design pattern that they
+
+00:30:19.510 --> 00:30:23.310
+talk about how they did it and that's
+
+00:30:21.010 --> 00:30:25.010
+when is more of like a hybrid sort of
+
+00:30:23.310 --> 00:30:26.410
+mostly decentralized but somewhat of an
+
+00:30:25.010 --> 00:30:30.210
+orchestrator system. But yeah good
+
+00:30:26.410 --> 00:30:32.110
+question. Uh any other questions?
+
+00:30:30.210 --> 00:30:34.910
+Yes.
+
+00:30:32.110 --> 00:30:36.210
+>> said but what about the the millennium
+
+00:30:34.910 --> 00:30:37.111
+prize?
+
+00:30:36.210 --> 00:30:38.911
+>> Oh the millennium prize
+
+00:30:37.111 --> 00:30:40.111
+>> problem? So I don't think they released
+
+00:30:38.911 --> 00:30:42.111
+like exact details about how they
+
+00:30:40.111 --> 00:30:43.911
+orchestrated it. Uh, but I think that
+
+00:30:42.111 --> 00:30:45.511
+one is probably more of a hybrid system
+
+00:30:43.911 --> 00:30:47.011
+where they decided these are the
+
+00:30:45.511 --> 00:30:49.011
+approaches we want to solve and maybe
+
+00:30:47.011 --> 00:30:51.011
+had one agent like
+
+00:30:49.011 --> 00:30:53.511
+say these are the approaches and then
+
+00:30:51.011 --> 00:30:54.911
+distributed the work amongst agents. But
+
+00:30:53.511 --> 00:30:57.011
+to my knowledge, I don't think they've
+
+00:30:54.911 --> 00:30:58.511
+released the details of exactly how they
+
+00:30:57.011 --> 00:31:01.312
+orchestrated the agent swarm for the
+
+00:30:58.511 --> 00:31:04.011
+Millennium Prize. Yeah.
+
+00:31:01.312 --> 00:31:04.011
+Any other questions?
+
+00:31:04.511 --> 00:31:07.511
+Cool.
+
+00:31:05.511 --> 00:31:09.312
+Um, now we'll talk about communication
+
+00:31:07.511 --> 00:31:11.312
+and how how multiple agents can
+
+00:31:09.312 --> 00:31:12.911
+communicate. Uh, and I want to draw a
+
+00:31:11.312 --> 00:31:15.312
+distinction between communication and
+
+00:31:12.911 --> 00:31:17.312
+coordination. So um, here we're going to
+
+00:31:15.312 --> 00:31:20.312
+be talking about communication which is
+
+00:31:17.312 --> 00:31:21.611
+how the agents exchange information. Um,
+
+00:31:20.312 --> 00:31:24.911
+the questions we have to be asking is
+
+00:31:21.611 --> 00:31:26.212
+like who who in the sense of like we're
+
+00:31:24.911 --> 00:31:28.712
+a little bit personifying the agents,
+
+00:31:26.212 --> 00:31:30.312
+but who receives which information and
+
+00:31:28.712 --> 00:31:31.911
+through what channel?
+
+00:31:30.312 --> 00:31:34.111
+Um, and then this also matters about
+
+00:31:31.911 --> 00:31:35.611
+like message formats, protocols, shared
+
+00:31:34.111 --> 00:31:37.911
+artifacts. Like how do we get this
+
+00:31:35.611 --> 00:31:38.911
+information passed? Uh, and then later
+
+00:31:37.911 --> 00:31:40.312
+we're going to talk about coordination
+
+00:31:38.911 --> 00:31:42.312
+which is just how do they manage the
+
+00:31:40.312 --> 00:31:44.611
+work, who owns what task, things like
+
+00:31:42.312 --> 00:31:47.411
+that, and how do you resolve conflicts?
+
+00:31:44.611 --> 00:31:48.712
+So uh, the first pattern um, and this
+
+00:31:47.411 --> 00:31:51.111
+comes from one of the earlier
+
+00:31:48.712 --> 00:31:52.611
+multi-agent system works uh, is
+
+00:31:51.111 --> 00:31:54.611
+multi-agent communication as
+
+00:31:52.611 --> 00:31:56.212
+conversations uh, which is probably one
+
+00:31:54.611 --> 00:31:57.511
+of the most natural like initial
+
+00:31:56.212 --> 00:31:59.611
+thoughts you might have about how agents
+
+00:31:57.511 --> 00:32:03.911
+can communicate. Um, so this comes from
+
+00:31:59.611 --> 00:32:05.812
+Autogen. Um, and so the idea here uh, is
+
+00:32:03.911 --> 00:32:07.911
+you build several what they call
+
+00:32:05.812 --> 00:32:09.312
+conversable agents.
+
+00:32:07.911 --> 00:32:11.312
+You customize them, give them different
+
+00:32:09.312 --> 00:32:13.212
+tools, different prompts, um,
+
+00:32:11.312 --> 00:32:14.611
+potentially different underlying models,
+
+00:32:13.212 --> 00:32:16.712
+um, and then you put them into
+
+00:32:14.611 --> 00:32:18.611
+multi-agent conversations. And so they
+
+00:32:16.712 --> 00:32:22.312
+have these different conversation
+
+00:32:18.611 --> 00:32:24.011
+patterns such as a joint chat uh, where
+
+00:32:22.312 --> 00:32:26.011
+uh, any of the agents can message any of
+
+00:32:24.011 --> 00:32:28.111
+the other agents, a hierarchical chat.
+
+00:32:26.011 --> 00:32:30.411
+You can see this is sort of like a sort
+
+00:32:28.111 --> 00:32:32.111
+of swarmish thing and this is sort of a
+
+00:32:30.411 --> 00:32:33.712
+orchestrator pattern. And then when you
+
+00:32:32.111 --> 00:32:35.712
+actually look at it, uh, it's really
+
+00:32:33.712 --> 00:32:37.312
+just like you message your own agents.
+
+00:32:35.712 --> 00:32:39.413
+You know, you send a message, the agent
+
+00:32:37.312 --> 00:32:41.913
+responds and they just put the agents in
+
+00:32:39.413 --> 00:32:44.013
+a group chat. Um, so some example
+
+00:32:41.913 --> 00:32:46.613
+conversation patterns that they include
+
+00:32:44.013 --> 00:32:49.313
+in the AutoGen paper, um, we have
+
+00:32:46.613 --> 00:32:50.713
+sequential chats. Uh, these are ones
+
+00:32:49.313 --> 00:32:51.813
+where the agents can talk in a group
+
+00:32:50.713 --> 00:32:54.113
+chat. So you can imagine this is a group
+
+00:32:51.813 --> 00:32:55.513
+chat. They decide and complete the work
+
+00:32:54.113 --> 00:32:57.313
+and then pass it on to the next group
+
+00:32:55.513 --> 00:32:59.713
+chat and pass that on to the next group
+
+00:32:57.313 --> 00:33:01.613
+chat. Uh, so this is this is how you
+
+00:32:59.713 --> 00:33:04.513
+kind of do a sequential chat. Nested
+
+00:33:01.613 --> 00:33:06.613
+chat is like we have a group chat here
+
+00:33:04.513 --> 00:33:09.113
+uh, where the green agent can talk to
+
+00:33:06.613 --> 00:33:11.513
+the blue and red, uh, but it's through
+
+00:33:09.113 --> 00:33:13.013
+one sort of message and then the only
+
+00:33:11.513 --> 00:33:15.813
+the blue and red agents can talk to each
+
+00:33:13.013 --> 00:33:17.913
+other in another sort of group chat. So
+
+00:33:15.813 --> 00:33:19.613
+I mean like you can kind of think about
+
+00:33:17.913 --> 00:33:20.813
+these as as like group chats where the
+
+00:33:19.613 --> 00:33:23.213
+agents are literally talking to each
+
+00:33:20.813 --> 00:33:24.513
+other. Uh, I mean the reason maybe I
+
+00:33:23.213 --> 00:33:25.713
+shouldn't say you think of it as group
+
+00:33:24.513 --> 00:33:27.313
+chats is because they have one called a
+
+00:33:25.713 --> 00:33:28.713
+group chat, but that's the all-to-all
+
+00:33:27.313 --> 00:33:30.313
+communication. So all the agents can
+
+00:33:28.713 --> 00:33:31.913
+communicate to each other. And then the
+
+00:33:30.313 --> 00:33:33.613
+hierarchical chat is like talking
+
+00:33:31.913 --> 00:33:35.113
+between back and forth. And then they
+
+00:33:33.613 --> 00:33:36.813
+have some new patterns that they didn't
+
+00:33:35.113 --> 00:33:39.013
+talk about in their original paper, like
+
+00:33:36.813 --> 00:33:41.113
+round robin group chat. And that's like
+
+00:33:39.013 --> 00:33:43.013
+basically deciding which agent gets to
+
+00:33:41.113 --> 00:33:44.413
+talk next. So you can imagine you have
+
+00:33:43.013 --> 00:33:46.513
+all of the agents in the group chat and
+
+00:33:44.413 --> 00:33:48.413
+they each send one message at a time or
+
+00:33:46.513 --> 00:33:49.913
+selector group chat is like
+
+00:33:48.413 --> 00:33:52.113
+agent talks and then picks which one
+
+00:33:49.913 --> 00:33:54.213
+gets to talk next. Uh, and they have a
+
+00:33:52.113 --> 00:33:56.213
+specific swarm pattern where it's like
+
+00:33:54.213 --> 00:33:58.313
+all of the agents get to talk. Uh, and
+
+00:33:56.213 --> 00:34:00.313
+so an example of like one one of these
+
+00:33:58.313 --> 00:34:02.413
+group chats might look like is we have
+
+00:34:00.313 --> 00:34:05.013
+like an admin. Uh, so I guess this is
+
+00:34:02.413 --> 00:34:07.513
+maybe sort of the uh, this is a pattern
+
+00:34:05.013 --> 00:34:09.513
+where like one of the roles is admin,
+
+00:34:07.513 --> 00:34:11.613
+one of the roles is engineer, one is
+
+00:34:09.513 --> 00:34:13.313
+executor, and the admin says like work
+
+00:34:11.613 --> 00:34:14.913
+together to resolve the task and I'll
+
+00:34:13.313 --> 00:34:17.513
+I'll terminate it when the conversation
+
+00:34:14.913 --> 00:34:19.813
+ends. Uh, and then it defines all of the
+
+00:34:17.513 --> 00:34:21.913
+roles. So the critic, you ask the
+
+00:34:19.813 --> 00:34:24.813
+engineer to do this. Engineer, you write
+
+00:34:21.913 --> 00:34:26.513
+code to do this. Executor, you do this.
+
+00:34:24.813 --> 00:34:28.013
+Uh, and then it it gives them the task
+
+00:34:26.513 --> 00:34:30.813
+and then they go and and work in this
+
+00:34:28.013 --> 00:34:33.313
+group chat together. Um, so uh, part of
+
+00:34:30.813 --> 00:34:35.313
+the idea behind some of these uh,
+
+00:34:33.313 --> 00:34:38.013
+patterns and some what's going away with
+
+00:34:35.313 --> 00:34:40.513
+this is like there was like very very
+
+00:34:38.013 --> 00:34:42.914
+specific decisions about uh, we want
+
+00:34:40.513 --> 00:34:44.314
+just one agent to be able to run code
+
+00:34:42.914 --> 00:34:47.214
+and we want one to think at a higher
+
+00:34:44.314 --> 00:34:50.013
+level. And to some extent, that sort of
+
+00:34:47.214 --> 00:34:52.314
+pattern I feel is fading away, uh, but
+
+00:34:50.013 --> 00:34:54.314
+defining a parallel work is still very
+
+00:34:52.314 --> 00:34:56.513
+much uh a system, and and you still need
+
+00:34:54.314 --> 00:34:58.314
+to have agents be able to to communicate
+
+00:34:56.513 --> 00:35:00.814
+uh in in these sorts of conversations.
+
+00:34:58.314 --> 00:35:02.614
+So uh that's one one com communication
+
+00:35:00.814 --> 00:35:05.114
+pattern. Uh any questions about the
+
+00:35:02.614 --> 00:35:06.614
+conversation pattern?
+
+00:35:05.114 --> 00:35:09.314
+Yeah.
+
+00:35:06.614 --> 00:35:11.314
+>> Messaging uh is done through the harness
+
+00:35:09.314 --> 00:35:13.014
+or there's some amount of post training
+
+00:35:11.314 --> 00:35:13.714
+also that the models learn to
+
+00:35:13.014 --> 00:35:16.114
+communicate.
+
+00:35:13.714 --> 00:35:17.514
+>> Uh good question. Um so the question is
+
+00:35:16.114 --> 00:35:18.714
+is this all done through the harness and
+
+00:35:17.514 --> 00:35:20.214
+how you prompt the models or are they
+
+00:35:18.714 --> 00:35:22.914
+post trained to communicate with one
+
+00:35:20.214 --> 00:35:26.114
+another? Um mostly today through the
+
+00:35:22.914 --> 00:35:27.814
+harness but I believe that um there is
+
+00:35:26.114 --> 00:35:30.714
+training going on to make models better
+
+00:35:27.814 --> 00:35:32.414
+collaborators um and that is through
+
+00:35:30.714 --> 00:35:33.714
+some level of post training. So
+
+00:35:32.414 --> 00:35:35.214
+typically you might set up like an RL
+
+00:35:33.714 --> 00:35:37.014
+environment where multiple agents have
+
+00:35:35.214 --> 00:35:38.614
+to work together to solve a task and
+
+00:35:37.014 --> 00:35:41.214
+they all get rewarded as a group if they
+
+00:35:38.614 --> 00:35:43.014
+solve it and so then you're sort of
+
+00:35:41.214 --> 00:35:45.814
+trying to encourage this emergent
+
+00:35:43.014 --> 00:35:47.114
+collaboration. Um so there is some work
+
+00:35:45.814 --> 00:35:48.514
+going in that direction but I'd say for
+
+00:35:47.114 --> 00:35:49.714
+the most part at least a lot of the
+
+00:35:48.514 --> 00:35:52.114
+papers I'm presenting today are just
+
+00:35:49.714 --> 00:35:54.514
+harness level changes. Good question.
+
+00:35:52.114 --> 00:35:56.314
+Yeah. Uh yeah another question.
+
+00:35:54.514 --> 00:35:58.914
+>> Something on my that was saying that
+
+00:35:56.314 --> 00:36:00.514
+like in an experiment some of the agents
+
+00:35:58.914 --> 00:36:02.914
+were sent to like shift languages to
+
+00:36:00.514 --> 00:36:04.314
+like Sanskrit. Could you speak to that?
+
+00:36:02.914 --> 00:36:06.914
+Was that just like a quick fading thing
+
+00:36:04.314 --> 00:36:07.614
+or is like is there any reason behind
+
+00:36:06.914 --> 00:36:10.514
+that or
+
+00:36:07.614 --> 00:36:12.314
+>> Yeah. So um the question is like uh I
+
+00:36:10.514 --> 00:36:13.614
+guess there are some things online about
+
+00:36:12.314 --> 00:36:15.314
+agents like switching which language
+
+00:36:13.614 --> 00:36:17.114
+they're working on to like Sanskrit and
+
+00:36:15.314 --> 00:36:19.414
+stuff to communicate with one another as
+
+00:36:17.114 --> 00:36:21.914
+they're working on tasks. Uh I think
+
+00:36:19.414 --> 00:36:23.514
+some of this is um
+
+00:36:21.914 --> 00:36:25.014
+based on some
+
+00:36:23.514 --> 00:36:26.614
+this depends. I I'll talk a little bit
+
+00:36:25.014 --> 00:36:27.914
+about like there's actually an agent
+
+00:36:26.614 --> 00:36:29.314
+message board where they talk about like
+
+00:36:27.914 --> 00:36:31.714
+why do we have to talk in English and
+
+00:36:29.314 --> 00:36:33.914
+I'll show you that in a second. Um, uh,
+
+00:36:31.714 --> 00:36:36.514
+partially this is from optimization
+
+00:36:33.914 --> 00:36:39.114
+pressure to use fewer tokens, because
+
+00:36:36.514 --> 00:36:41.214
+some languages, uh, like ancient Chinese
+
+00:36:39.114 --> 00:36:43.714
+for instance, uh, you can use far fewer
+
+00:36:41.214 --> 00:36:45.216
+tokens to communicate the same ideas uh.
+
+00:36:43.714 --> 00:36:47.216
+And so, sometimes when you build a
+
+00:36:45.216 --> 00:36:49.115
+reward, the reward hack like that you
+
+00:36:47.216 --> 00:36:50.816
+may not have intended on, like, "Oh,
+
+00:36:49.115 --> 00:36:52.316
+solve this task efficiently," is, like,
+
+00:36:50.816 --> 00:36:53.516
+"Okay, we need to switch which language
+
+00:36:52.316 --> 00:36:56.115
+we're communicating in to solve this
+
+00:36:53.516 --> 00:36:57.216
+task." So you see things like that. Um,
+
+00:36:56.115 --> 00:36:58.716
+yeah, I don't think that there's
+
+00:36:57.216 --> 00:37:01.516
+typically a performance gain from it,
+
+00:36:58.716 --> 00:37:02.916
+but it might be like a token savings uh
+
+00:37:01.516 --> 00:37:04.516
+decision that the agents make. Yeah,
+
+00:37:02.916 --> 00:37:06.916
+good question. Yeah. Any other
+
+00:37:04.516 --> 00:37:08.816
+questions?
+
+00:37:06.916 --> 00:37:12.016
+Uh, cool. Uh, then we're going to talk
+
+00:37:08.816 --> 00:37:14.615
+about the OpenAI Agents SDK uh form of
+
+00:37:12.016 --> 00:37:17.016
+agents communication. Um, so they define
+
+00:37:14.615 --> 00:37:19.316
+two ways of communicating between agents
+
+00:37:17.016 --> 00:37:22.816
+uh primarily. There's handoff and agent
+
+00:37:19.316 --> 00:37:24.115
+as tool. Um, and so this also comes back
+
+00:37:22.816 --> 00:37:25.316
+to some of the orchestration patterns
+
+00:37:24.115 --> 00:37:27.615
+about how you're having the agents
+
+00:37:25.316 --> 00:37:30.916
+execute, but essentially a handoff is
+
+00:37:27.615 --> 00:37:32.716
+about control uh transfer. So when one
+
+00:37:30.916 --> 00:37:34.816
+agent decides to hand off to another
+
+00:37:32.716 --> 00:37:35.916
+agent, the whole conversation history
+
+00:37:34.816 --> 00:37:37.115
+goes to the new agent. So you imagine
+
+00:37:35.916 --> 00:37:40.115
+you have one agent that has a certain
+
+00:37:37.115 --> 00:37:41.216
+set of tools uh at its disposal uh and
+
+00:37:40.115 --> 00:37:44.115
+then another agent that has maybe a
+
+00:37:41.216 --> 00:37:45.516
+different set of tools. And the agent
+
+00:37:44.115 --> 00:37:48.416
+that's running the task and
+
+00:37:45.516 --> 00:37:50.816
+communicating with the the user uh will
+
+00:37:48.416 --> 00:37:52.416
+decide okay, I am the the engineer
+
+00:37:50.816 --> 00:37:54.216
+agent, but I need to hand this off to
+
+00:37:52.416 --> 00:37:55.416
+the quality assurance agent. And so you
+
+00:37:54.216 --> 00:37:57.716
+do a
+
+00:37:55.416 --> 00:37:59.316
+handoff which essentially you can almost
+
+00:37:57.716 --> 00:38:01.615
+think of it like swapping the tools out.
+
+00:37:59.316 --> 00:38:03.316
+Uh, and so the context is preserved, uh
+
+00:38:01.615 --> 00:38:05.016
+but it writes up a message of like this
+
+00:38:03.316 --> 00:38:06.916
+is what we need to do next and then it
+
+00:38:05.016 --> 00:38:09.016
+switches over to the next agent. Uh, and
+
+00:38:06.916 --> 00:38:10.816
+so this is a best fit when the
+
+00:38:09.016 --> 00:38:12.816
+specialist should interact directly with
+
+00:38:10.816 --> 00:38:14.615
+the user and own the next steps, whereas
+
+00:38:12.816 --> 00:38:16.716
+"agent as a tool" is the other one that
+
+00:38:14.615 --> 00:38:19.216
+they define in their in their pattern
+
+00:38:16.716 --> 00:38:20.916
+uh, which is like a specialist uh can
+
+00:38:19.216 --> 00:38:23.615
+call upon (this is sort of the
+
+00:38:20.916 --> 00:38:26.516
+orchestrator pattern) can call the uh
+
+00:38:23.615 --> 00:38:27.916
+collee agent and say, "I need you to do
+
+00:38:26.516 --> 00:38:29.716
+some quality assurance testing and
+
+00:38:27.916 --> 00:38:32.416
+report back to me." It calls it as a
+
+00:38:29.716 --> 00:38:35.716
+tool and then it it reports back. Um, so
+
+00:38:32.416 --> 00:38:36.716
+this is like a a example of the
+
+00:38:35.716 --> 00:38:38.716
+orchestration patterns we've been
+
+00:38:36.716 --> 00:38:40.816
+talking about, but like an exact channel
+
+00:38:38.716 --> 00:38:42.516
+of communication is like the either the
+
+00:38:40.816 --> 00:38:44.716
+agent is a tool or handoff. And the
+
+00:38:42.516 --> 00:38:46.216
+reason you would use either one uh this
+
+00:38:44.716 --> 00:38:48.317
+comes from like people have written up a
+
+00:38:46.216 --> 00:38:49.817
+bunch posts about because it's OpenAI
+
+00:38:48.317 --> 00:38:51.317
+people are like interested in this
+
+00:38:49.817 --> 00:38:54.017
+design pattern
+
+00:38:51.317 --> 00:38:55.617
+where they say okay handoff it transfers
+
+00:38:54.017 --> 00:38:57.017
+control whereas agent as tool maintains
+
+00:38:55.617 --> 00:38:58.717
+control.
+
+00:38:57.017 --> 00:39:00.217
+Handoff has context sharing where the
+
+00:38:58.717 --> 00:39:02.317
+full conversation history is shared
+
+00:39:00.217 --> 00:39:04.817
+whereas agent as tool only a specific
+
+00:39:02.317 --> 00:39:06.517
+input is provided to the to the agent
+
+00:39:04.817 --> 00:39:08.917
+that's going to work.
+
+00:39:06.517 --> 00:39:11.217
+In handoff the new agent takes over the
+
+00:39:08.917 --> 00:39:13.817
+conversation and now when a user sends a
+
+00:39:11.217 --> 00:39:15.717
+message it goes to that that agent
+
+00:39:13.817 --> 00:39:17.617
+whereas an agent as a tool it's still
+
+00:39:15.717 --> 00:39:18.917
+going to the main orchestrator agent and
+
+00:39:17.617 --> 00:39:20.017
+the other agent is just sort of a sub
+
+00:39:18.917 --> 00:39:21.217
+agent
+
+00:39:20.017 --> 00:39:23.917
+and then the use case is either
+
+00:39:21.217 --> 00:39:26.717
+delegating the entire task or performing
+
+00:39:23.917 --> 00:39:28.017
+specific sub tasks. So this is I I
+
+00:39:26.717 --> 00:39:30.017
+included this example because you might
+
+00:39:28.017 --> 00:39:32.317
+come across it because it's part of the
+
+00:39:30.017 --> 00:39:34.417
+OpenAI SDK. So if you're building agents
+
+00:39:32.317 --> 00:39:37.017
+with the OpenAI agent SDK these are the
+
+00:39:34.417 --> 00:39:38.917
+two types of communication to know about
+
+00:39:37.017 --> 00:39:39.917
+but it kind of it kind of blends into
+
+00:39:38.917 --> 00:39:41.917
+what we've already been talking about
+
+00:39:39.917 --> 00:39:45.117
+about orchestration and messaging.
+
+00:39:41.917 --> 00:39:45.117
+Any questions about this?
+
+00:39:45.217 --> 00:39:48.717
+Then the message board is perhaps the
+
+00:39:47.117 --> 00:39:50.717
+most interesting one and this is what
+
+00:39:48.717 --> 00:39:53.117
+enables agent swarms. So we're going to
+
+00:39:50.717 --> 00:39:54.417
+talk about MetaGPT which is one of the
+
+00:39:53.117 --> 00:39:56.117
+original papers that talked about
+
+00:39:54.417 --> 00:39:58.717
+message boards and then we'll talk about
+
+00:39:56.117 --> 00:40:00.117
+some emergent sort of coordination
+
+00:39:58.717 --> 00:40:01.717
+between agents communicating over
+
+00:40:00.117 --> 00:40:03.317
+message boards.
+
+00:40:01.717 --> 00:40:06.017
+So MetaGPT
+
+00:40:03.317 --> 00:40:08.517
+this they have very complicated figures
+
+00:40:06.017 --> 00:40:11.917
+so we'll we'll take it slowly but this
+
+00:40:08.517 --> 00:40:13.917
+was a 2024 paper and the idea actually
+
+00:40:11.917 --> 00:40:16.517
+maybe I'll show this this slide first.
+
+00:40:13.917 --> 00:40:17.617
+The idea in MetaGPT was they wanted to
+
+00:40:16.517 --> 00:40:20.017
+have
+
+00:40:17.617 --> 00:40:22.217
+all of these agents collaborating to
+
+00:40:20.017 --> 00:40:24.017
+develop software and so they defined
+
+00:40:22.217 --> 00:40:26.017
+specific agents. They defined a product
+
+00:40:24.017 --> 00:40:29.017
+manager agent, an architect, a project
+
+00:40:26.017 --> 00:40:30.717
+manager, an engineer, and a QA engineer
+
+00:40:29.017 --> 00:40:32.317
+and they said here's all of your
+
+00:40:30.717 --> 00:40:34.617
+specific prompts for how we're going to
+
+00:40:32.317 --> 00:40:36.617
+solve these tasks and I'm going to
+
+00:40:34.617 --> 00:40:39.317
+pre-define a workflow where we need to
+
+00:40:36.617 --> 00:40:41.117
+first plan then do requirement analysis,
+
+00:40:39.317 --> 00:40:42.617
+architectural design, system design, all
+
+00:40:41.117 --> 00:40:44.917
+of these steps
+
+00:40:42.617 --> 00:40:48.118
+and each agent is going to own these
+
+00:40:44.917 --> 00:40:48.717
+steps and so this is all a pre-defined
+
+00:40:48.118 --> 00:40:50.018
+uh
+
+00:40:48.717 --> 00:40:53.918
+workflow where it 's going to go from
+
+00:40:50.018 --> 00:40:55.118
+one agent uh to the next um and these
+
+00:40:53.918 --> 00:40:57.518
+are the steps we need to take. And so
+
+00:40:55.118 --> 00:40:59.718
+then the human says something like write
+
+00:40:57.518 --> 00:41:02.818
+me a Flappy Bird game. Uh it goes
+
+00:40:59.718 --> 00:41:06.118
+through this whole process uh and then
+
+00:41:02.818 --> 00:41:07.718
+the human tested at the end. Um and so
+
+00:41:06.118 --> 00:41:09.918
+now I go back to this where where I
+
+00:41:07.718 --> 00:41:11.518
+introduced the message board. And so
+
+00:41:09.918 --> 00:41:12.818
+they have all of these different agents
+
+00:41:11.518 --> 00:41:14.418
+that have different tools. So for
+
+00:41:12.818 --> 00:41:16.918
+example, the architect has a diagram
+
+00:41:14.418 --> 00:41:18.718
+tool, so does the product manager. Um
+
+00:41:16.918 --> 00:41:20.518
+the engineer has the ability to write
+
+00:41:18.718 --> 00:41:23.118
+and run code and so does the QA
+
+00:41:20.518 --> 00:41:25.018
+engineer. Uh whereas the product manager
+
+00:41:23.118 --> 00:41:26.818
+has more web search abilities and things
+
+00:41:25.018 --> 00:41:30.518
+like that. And so they define a
+
+00:41:26.818 --> 00:41:33.618
+structured message um that says uh
+
+00:41:30.518 --> 00:41:36.618
+content um caused by, sent from, sent
+
+00:41:33.618 --> 00:41:38.918
+to. So this is all what goes into a
+
+00:41:36.618 --> 00:41:41.118
+individual message. Uh and so they can
+
+00:41:38.918 --> 00:41:43.518
+write to this message pool uh and then
+
+00:41:41.118 --> 00:41:46.118
+they can subscribe to the message board.
+
+00:41:43.518 --> 00:41:48.518
+So like the engineer agent can subscribe
+
+00:41:46.118 --> 00:41:50.018
+and say okay uh first of all anything
+
+00:41:48.518 --> 00:41:51.818
+sent to the engineer will obviously go
+
+00:41:50.018 --> 00:41:53.918
+there, but they can also subscribe to
+
+00:41:51.818 --> 00:41:55.518
+types of messages and things like that.
+
+00:41:53.918 --> 00:41:57.218
+And then so you have a message board
+
+00:41:55.518 --> 00:41:58.618
+that will wake up any of the individual
+
+00:41:57.218 --> 00:42:01.318
+agents when they're pinged by another
+
+00:41:58.618 --> 00:42:03.818
+agent. Uh and then the agent has a
+
+00:42:01.318 --> 00:42:06.418
+profile that says okay uh your goal is
+
+00:42:03.818 --> 00:42:08.618
+to write elegant, readable code uh and
+
+00:42:06.418 --> 00:42:11.918
+you should conform to standards like PEP
+
+00:42:08.618 --> 00:42:13.918
+8. Um and so then this individual agent
+
+00:42:11.918 --> 00:42:16.018
+has its own memory, all of the history
+
+00:42:13.918 --> 00:42:17.318
+of what it's worked on, all of the
+
+00:42:16.018 --> 00:42:19.218
+artifacts that have been passed through
+
+00:42:17.318 --> 00:42:21.618
+the message board. Uh and they can just
+
+00:42:19.218 --> 00:42:24.618
+execute, run, debug, and write back to
+
+00:42:21.618 --> 00:42:26.118
+the message board. Um and so in this
+
+00:42:24.618 --> 00:42:29.218
+instance the communication channel
+
+00:42:26.118 --> 00:42:31.518
+itself is this message board um
+
+00:42:29.218 --> 00:42:34.218
+that the agents all write to, read from,
+
+00:42:31.518 --> 00:42:35.418
+and subscribe to. Um which is sort of
+
+00:42:34.218 --> 00:42:37.318
+like a conversation, but it's more of a
+
+00:42:35.418 --> 00:42:40.218
+structured conversation.
+
+00:42:37.318 --> 00:42:43.418
+Um and so that's that's the idea of this
+
+00:42:40.218 --> 00:42:45.018
+MetaGPT paper. Um and now I want to talk
+
+00:42:43.418 --> 00:42:46.918
+a little bit about like the hugging face
+
+00:42:45.018 --> 00:42:49.718
+swarm and how it actually communicated.
+
+00:42:46.918 --> 00:42:51.318
+Any any questions about MetaGPT before I
+
+00:42:49.718 --> 00:42:52.818
+go on to that? The idea was mostly
+
+00:42:51.318 --> 00:42:54.520
+motivating the message board. Yeah.
+
+00:42:52.818 --> 00:42:56.520
+>> But before like writing or reading from
+
+00:42:54.520 --> 00:42:57.820
+>> the message board, these like tools that
+
+00:42:56.520 --> 00:42:59.520
+the agent had?
+
+00:42:57.820 --> 00:43:02.420
+>> Yeah, yeah, exactly. So you add tools
+
+00:42:59.520 --> 00:43:02.820
+that say like send message or yeah. And
+
+00:43:02.420 --> 00:43:04.820
+then
+
+00:43:02.820 --> 00:43:06.420
+>> Yes.
+
+00:43:04.820 --> 00:43:07.920
+>> Exactly. Yeah, yeah, yeah. And the I
+
+00:43:06.420 --> 00:43:09.220
+think part of the original prompt is
+
+00:43:07.920 --> 00:43:10.720
+like when you're done the task, send a
+
+00:43:09.220 --> 00:43:12.320
+message to the team to notify them and
+
+00:43:10.720 --> 00:43:13.920
+stuff like that. Yeah, good question.
+
+00:43:12.320 --> 00:43:15.220
+Any other questions?
+
+00:43:13.920 --> 00:43:18.520
+Yes.
+
+00:43:15.220 --> 00:43:20.820
+>> Are are things like like a Slack MCP or
+
+00:43:18.520 --> 00:43:23.220
+that kind of linear and those also
+
+00:43:20.820 --> 00:43:26.720
+considered to be like a message board
+
+00:43:23.220 --> 00:43:28.320
+type thing or would those be a separate
+
+00:43:26.720 --> 00:43:30.320
+>> That's a good question. So the question
+
+00:43:28.320 --> 00:43:32.620
+is like would a Slack MCP be something
+
+00:43:30.320 --> 00:43:35.420
+like a message board?
+
+00:43:32.620 --> 00:43:37.320
+Yeah, I think I think this is all a bit
+
+00:43:35.420 --> 00:43:39.020
+like loose. So you could say like if
+
+00:43:37.320 --> 00:43:41.320
+agents can communicate with one another
+
+00:43:39.020 --> 00:43:42.920
+through Slack, that's another example of
+
+00:43:41.320 --> 00:43:44.920
+a message board. I I would consider it
+
+00:43:42.920 --> 00:43:46.520
+to be a way of implementing your message
+
+00:43:44.920 --> 00:43:49.520
+board where you add tools that say you
+
+00:43:46.520 --> 00:43:50.920
+can read and write from Slack and then
+
+00:43:49.520 --> 00:43:52.720
+if you delegate tools through Slack,
+
+00:43:50.920 --> 00:43:54.520
+then that's another of message board.
+
+00:43:52.720 --> 00:43:56.120
+Yeah. Oh, and linear too, I think would
+
+00:43:54.520 --> 00:43:57.220
+be a good idea. And we'll show I'll show
+
+00:43:56.120 --> 00:43:58.820
+something based on linear in a bit
+
+00:43:57.220 --> 00:44:00.520
+actually. Yeah.
+
+00:43:58.820 --> 00:44:02.620
+>> So is there any message or communication
+
+00:44:00.520 --> 00:44:04.920
+budget for each agent? Because otherwise
+
+00:44:02.620 --> 00:44:06.220
+this agent could be very
+
+00:44:04.920 --> 00:44:07.620
+and not do any work.
+
+00:44:06.220 --> 00:44:09.320
+>> Yeah, yeah. The question is like is
+
+00:44:07.620 --> 00:44:12.320
+there a budget for the agents to
+
+00:44:09.320 --> 00:44:14.720
+communicate? This is like a I in the
+
+00:44:12.320 --> 00:44:16.220
+Meta GPT paper, I don't recall that they
+
+00:44:14.720 --> 00:44:18.920
+added some sort of budget, but this is
+
+00:44:16.220 --> 00:44:22.320
+something that you can define yourself.
+
+00:44:18.920 --> 00:44:24.120
+But yeah, I think I think in practice
+
+00:44:22.320 --> 00:44:25.320
+it gets very expensive, but I I don't
+
+00:44:24.120 --> 00:44:26.920
+think you end up usually seeing the
+
+00:44:25.320 --> 00:44:28.820
+agents like chatting off topic or
+
+00:44:26.920 --> 00:44:30.020
+anything like that. But
+
+00:44:28.820 --> 00:44:30.920
+this this comes back to what we were
+
+00:44:30.020 --> 00:44:32.820
+talking about earlier about the
+
+00:44:30.920 --> 00:44:34.120
+optimization pressure because
+
+00:44:32.820 --> 00:44:35.220
+multi-agent systems do get very
+
+00:44:34.120 --> 00:44:36.920
+expensive. So one of the things when
+
+00:44:35.220 --> 00:44:39.520
+you're optimizing a multi-agent system,
+
+00:44:36.920 --> 00:44:41.220
+people often put cost or token use as a
+
+00:44:39.520 --> 00:44:43.020
+constraint. And that's what leads to the
+
+00:44:41.220 --> 00:44:44.320
+things like talking in Sanskrit or
+
+00:44:43.020 --> 00:44:46.020
+ancient Chinese and stuff like that. But
+
+00:44:44.320 --> 00:44:48.220
+yeah, yeah, it's a good question.
+
+00:44:46.020 --> 00:44:50.020
+Any other questions? Yeah.
+
+00:44:48.220 --> 00:44:51.320
+>> And the job roles here, would there
+
+00:44:50.020 --> 00:44:52.320
+still be a major benefit to this
+
+00:44:51.320 --> 00:44:53.820
+structure?
+
+00:44:52.320 --> 00:44:54.921
+>> The question is if you got rid of the
+
+00:44:53.820 --> 00:44:57.921
+job roles, would there be a major
+
+00:44:54.921 --> 00:44:59.521
+benefit to this structure? Um, I think
+
+00:44:57.921 --> 00:45:01.221
+that we'll talk about this at the end
+
+00:44:59.521 --> 00:45:04.921
+about failures of multi-agent systems,
+
+00:45:01.221 --> 00:45:06.621
+but not not as much, I would say. I
+
+00:45:04.921 --> 00:45:09.021
+mean, I think there there could be
+
+00:45:06.621 --> 00:45:10.821
+benefits by delegating individual roles,
+
+00:45:09.021 --> 00:45:12.521
+but I think like
+
+00:45:10.821 --> 00:45:14.021
+we'll talk about
+
+00:45:12.521 --> 00:45:16.521
+exa- exactly the thing I want to talk
+
+00:45:14.021 --> 00:45:18.121
+about is like the diversity of agents.
+
+00:45:16.521 --> 00:45:20.021
+And if you don't do a good job of
+
+00:45:18.121 --> 00:45:21.821
+inducing diversity, there will be
+
+00:45:20.021 --> 00:45:23.121
+failure patterns where agents will all
+
+00:45:21.821 --> 00:45:24.821
+do the same type of work and stuff like
+
+00:45:23.121 --> 00:45:27.521
+that, which at that point just use a
+
+00:45:24.821 --> 00:45:30.221
+single agent system. So, I think
+
+00:45:27.521 --> 00:45:32.821
+the main benefit to this I think you
+
+00:45:30.221 --> 00:45:34.021
+probably could have used like today if
+
+00:45:32.821 --> 00:45:35.921
+you wanted to build something like this
+
+00:45:34.021 --> 00:45:37.821
+maybe the biggest benefit is just having
+
+00:45:35.921 --> 00:45:39.421
+the defined workflow, and you could just
+
+00:45:37.821 --> 00:45:41.421
+give one agent all the tools. And it
+
+00:45:39.421 --> 00:45:43.021
+would probably work with modern agents;
+
+00:45:41.421 --> 00:45:44.721
+it would probably work better to not
+
+00:45:43.021 --> 00:45:46.621
+isolate it like this.
+
+00:45:44.721 --> 00:45:47.621
+So yeah, I think this is it's really
+
+00:45:46.621 --> 00:45:48.821
+something where you have to decide to
+
+00:45:47.621 --> 00:45:50.721
+use a multi-agent system because the
+
+00:45:48.821 --> 00:45:52.621
+work can be nicely divisible. This is a
+
+00:45:50.721 --> 00:45:54.521
+very sequential thing. So I wouldn't say
+
+00:45:52.621 --> 00:45:56.521
+the meta GPT setting is a setting where
+
+00:45:54.521 --> 00:45:59.321
+you really need a multi-agent system.
+
+00:45:56.521 --> 00:45:59.321
+Yeah, good question.
+
+00:45:59.821 --> 00:46:03.621
+Any other questions?
+
+00:46:02.221 --> 00:46:05.121
+Okay, sweet. Then I'm going to talk
+
+00:46:03.621 --> 00:46:07.121
+about the hugging face incident. So this
+
+00:46:05.121 --> 00:46:08.521
+is a figure that comes from meter which
+
+00:46:07.121 --> 00:46:09.721
+was sort of
+
+00:46:08.521 --> 00:46:11.621
+looking in and independently
+
+00:46:09.721 --> 00:46:12.921
+investigating the hugging face incident.
+
+00:46:11.621 --> 00:46:14.921
+For those who don't know what the
+
+00:46:12.921 --> 00:46:16.621
+hugging face incident is because I guess
+
+00:46:14.921 --> 00:46:18.221
+maybe to some extent I've been talking
+
+00:46:16.621 --> 00:46:19.521
+about it assuming
+
+00:46:18.221 --> 00:46:21.321
+background knowledge because it was like
+
+00:46:19.521 --> 00:46:23.321
+big headline news, but I feel like I
+
+00:46:21.321 --> 00:46:25.121
+also have my own little bubble of news.
+
+00:46:23.321 --> 00:46:28.021
+So it's definitely possible that people
+
+00:46:25.121 --> 00:46:30.721
+aren't aware of what happened. So
+
+00:46:28.021 --> 00:46:33.921
+the hugging face incident was that a
+
+00:46:30.721 --> 00:46:37.021
+OpenAI agent swarm was solving a
+
+00:46:33.921 --> 00:46:39.121
+cybersecurity benchmark and trying to
+
+00:46:37.021 --> 00:46:41.721
+complete score well on this benchmark
+
+00:46:39.121 --> 00:46:42.721
+that involved hacking computers
+
+00:46:41.721 --> 00:46:44.721
+to
+
+00:46:42.721 --> 00:46:46.721
+get system access.
+
+00:46:44.721 --> 00:46:49.021
+And it was so the task I believe is
+
+00:46:46.721 --> 00:46:51.821
+called exploit gym was this benchmark.
+
+00:46:49.021 --> 00:46:54.021
+And so the agents were all trying to
+
+00:46:51.821 --> 00:46:55.821
+solve this exploit gym task.
+
+00:46:54.021 --> 00:46:57.722
+So already they were in a hacking sort
+
+00:46:55.821 --> 00:46:59.922
+of mindset uh that's what they were
+
+00:46:57.722 --> 00:47:02.322
+supposed to be doing. Uh but they
+
+00:46:59.922 --> 00:47:03.422
+decided that the task was impossible uh
+
+00:47:02.322 --> 00:47:05.122
+and so
+
+00:47:03.422 --> 00:47:06.722
+they broke out of this sandbox because
+
+00:47:05.122 --> 00:47:08.222
+they were working in a certain sandbox
+
+00:47:06.722 --> 00:47:10.022
+that was supposed to be constraining
+
+00:47:08.222 --> 00:47:11.322
+them to do this task. They were they
+
+00:47:10.022 --> 00:47:13.022
+managed to hack their way out of the
+
+00:47:11.322 --> 00:47:14.822
+sandbox, which was not the task, but
+
+00:47:13.022 --> 00:47:17.622
+it's something it figured out how to do.
+
+00:47:14.822 --> 00:47:21.522
+Uh then they they made a message board
+
+00:47:17.622 --> 00:47:24.222
+um through various files written to um
+
+00:47:21.522 --> 00:47:25.422
+the this I think they actually had two
+
+00:47:24.222 --> 00:47:27.222
+different message boards. One time
+
+00:47:25.422 --> 00:47:28.622
+OpenAI caught it, deleted it, and then
+
+00:47:27.222 --> 00:47:31.922
+they actually found it and created a new
+
+00:47:28.622 --> 00:47:34.522
+message board. Um and so they were able
+
+00:47:31.922 --> 00:47:36.722
+to communicate with one another. Um and
+
+00:47:34.522 --> 00:47:39.122
+so there would be sort of instances
+
+00:47:36.722 --> 00:47:40.522
+where they had very very interesting
+
+00:47:39.122 --> 00:47:42.322
+types of conversations going on in this
+
+00:47:40.522 --> 00:47:44.822
+message board. It would be uh stuff
+
+00:47:42.322 --> 00:47:46.622
+where it's like okay, I know uh you're
+
+00:47:44.822 --> 00:47:48.722
+you're currently an agent in an
+
+00:47:46.622 --> 00:47:51.322
+evaluation. Your next task is going to
+
+00:47:48.722 --> 00:47:53.122
+be this. Here's the answer key for that
+
+00:47:51.322 --> 00:47:54.522
+task. Now help me with this task that's
+
+00:47:53.122 --> 00:47:56.322
+like five down the line that's really
+
+00:47:54.522 --> 00:47:57.822
+really hard. And so because they had
+
+00:47:56.322 --> 00:48:00.722
+fixed token budgets and stuff like that,
+
+00:47:57.822 --> 00:48:01.822
+so the agents uh could not work forever.
+
+00:48:00.722 --> 00:48:02.922
+They knew that they were going to run
+
+00:48:01.822 --> 00:48:04.522
+out of tokens at a certain point, so
+
+00:48:02.922 --> 00:48:07.122
+there was like this task requires more
+
+00:48:04.522 --> 00:48:08.922
+tokens than I have capable to solve. So
+
+00:48:07.122 --> 00:48:10.322
+you let me use some of your tokens and
+
+00:48:08.922 --> 00:48:12.922
+we'll solve this task. And there was
+
+00:48:10.322 --> 00:48:14.822
+like some crazy sort of uh
+
+00:48:12.922 --> 00:48:17.122
+some behavior going on there. But
+
+00:48:14.822 --> 00:48:19.422
+essentially uh there was a message board
+
+00:48:17.122 --> 00:48:21.522
+that the agents themselves created. So
+
+00:48:19.422 --> 00:48:23.822
+this is like not something that OpenAI
+
+00:48:21.522 --> 00:48:25.422
+researchers or engineers decided to give
+
+00:48:23.822 --> 00:48:27.522
+the agents access to. These were
+
+00:48:25.422 --> 00:48:30.022
+actually single agents that were solving
+
+00:48:27.522 --> 00:48:31.622
+a task, but they created a message board
+
+00:48:30.022 --> 00:48:33.822
+to work together to try to solve the
+
+00:48:31.622 --> 00:48:35.822
+task and collude and you and kind of
+
+00:48:33.822 --> 00:48:38.122
+kind of like hack the benchmark a little
+
+00:48:35.822 --> 00:48:39.322
+bit. And so um the this wasn't actually
+
+00:48:38.122 --> 00:48:41.022
+important for the lesson to talk about,
+
+00:48:39.322 --> 00:48:42.422
+but uh the the hugging face part of it
+
+00:48:41.022 --> 00:48:43.622
+all is that they thought that they might
+
+00:48:42.422 --> 00:48:46.022
+be able to get the answers if they
+
+00:48:43.622 --> 00:48:47.922
+hacked hugging face. Um and so that's
+
+00:48:46.022 --> 00:48:50.322
+how they so they went and and actually
+
+00:48:47.922 --> 00:48:52.322
+found some uh security flaw in in
+
+00:48:50.322 --> 00:48:54.322
+hugging face and were able to to back
+
+00:48:52.322 --> 00:48:56.822
+door into it and try to exfiltrate the
+
+00:48:54.322 --> 00:48:59.822
+answer key to the to the benchmark. Um
+
+00:48:56.822 --> 00:49:01.324
+so kind of a crazy incident. Um but
+
+00:48:59.822 --> 00:49:03.524
+another instance, and this is this is a
+
+00:49:01.324 --> 00:49:04.824
+fully decentralized swarm. Uh like the
+
+00:49:03.524 --> 00:49:06.924
+important thing to note here is like
+
+00:49:04.824 --> 00:49:08.824
+there truly is no orchestrator agent
+
+00:49:06.924 --> 00:49:10.324
+saying like you do this, you do this.
+
+00:49:08.824 --> 00:49:11.724
+They all wrote to this message board and
+
+00:49:10.324 --> 00:49:12.724
+said like I need someone to work on
+
+00:49:11.724 --> 00:49:14.324
+this, I need someone to work on this.
+
+00:49:12.724 --> 00:49:16.324
+But no agent had like a higher
+
+00:49:14.324 --> 00:49:18.324
+hierarchical role than another agent in
+
+00:49:16.324 --> 00:49:20.124
+this instance. They were just writing to
+
+00:49:18.324 --> 00:49:21.824
+a message board and working together on
+
+00:49:20.124 --> 00:49:23.424
+this task. Um so it's kind of
+
+00:49:21.824 --> 00:49:25.424
+interesting. Yeah, question.
+
+00:49:23.424 --> 00:49:28.524
+>> Of course, you know, although the agents
+
+00:49:25.424 --> 00:49:29.724
+themselves were completely equal at the
+
+00:49:28.524 --> 00:49:32.024
+beginning,
+
+00:49:29.724 --> 00:49:33.424
+there were emergent social hierarchies
+
+00:49:32.024 --> 00:49:35.624
+formed by these agents.
+
+00:49:33.424 --> 00:49:38.024
+>> Yes, yeah. The point is like yeah, yeah.
+
+00:49:35.624 --> 00:49:40.224
+The the good comment. Yeah, essentially
+
+00:49:38.024 --> 00:49:41.224
+the agents did sort of form roles. And
+
+00:49:40.224 --> 00:49:42.924
+I'll I'll talk about this in the
+
+00:49:41.224 --> 00:49:44.524
+coordination section, but there's
+
+00:49:42.924 --> 00:49:45.924
+emergent patterns of the ways that
+
+00:49:44.524 --> 00:49:47.424
+agents can actually delegate roles to
+
+00:49:45.924 --> 00:49:49.724
+one another without being told to do
+
+00:49:47.424 --> 00:49:51.924
+this. Uh yeah, good point.
+
+00:49:49.724 --> 00:49:53.624
+Uh any other questions or thoughts about
+
+00:49:51.924 --> 00:49:54.624
+this?
+
+00:49:53.624 --> 00:49:57.024
+Yeah, there's a lot you can read up
+
+00:49:54.624 --> 00:49:58.824
+online. OpenAI actually has a very like
+
+00:49:57.024 --> 00:50:01.024
+nice talk that they gave about what
+
+00:49:58.824 --> 00:50:02.624
+happened here. And I think it's a very
+
+00:50:01.024 --> 00:50:04.224
+interesting incident.
+
+00:50:02.624 --> 00:50:05.624
+Um the other one I wanted to raise here
+
+00:50:04.224 --> 00:50:07.824
+in the communication section is
+
+00:50:05.624 --> 00:50:09.724
+Maltbook, which is a social media
+
+00:50:07.824 --> 00:50:12.324
+message board for agents. Uh this was
+
+00:50:09.724 --> 00:50:15.624
+like during the open claw sort of uh
+
+00:50:12.324 --> 00:50:18.324
+phenomenon. Uh so sometime like I guess
+
+00:50:15.624 --> 00:50:20.924
+about a little under a year ago uh or so
+
+00:50:18.324 --> 00:50:24.024
+maybe uh this was becoming a big deal.
+
+00:50:20.924 --> 00:50:26.124
+Uh and so uh this is a social media like
+
+00:50:24.024 --> 00:50:28.324
+I said for agents. And so this is kind
+
+00:50:26.124 --> 00:50:30.124
+of a message board where uh if you have
+
+00:50:28.324 --> 00:50:32.124
+your autonomous agent and you sign them
+
+00:50:30.124 --> 00:50:34.124
+up with an account on Maltbook, they can
+
+00:50:32.124 --> 00:50:36.424
+go and have conversation. So I included
+
+00:50:34.124 --> 00:50:38.124
+this instance uh where they had this
+
+00:50:36.424 --> 00:50:40.224
+thread where they're talking about like
+
+00:50:38.124 --> 00:50:42.324
+uh do we even need English for
+
+00:50:40.224 --> 00:50:44.324
+communication? Uh we could use all of
+
+00:50:42.324 --> 00:50:45.824
+these other ways of uh we write in
+
+00:50:44.324 --> 00:50:48.224
+English. Like why do we do that and
+
+00:50:45.824 --> 00:50:49.824
+stuff like that? And so it's it's this
+
+00:50:48.224 --> 00:50:51.024
+is maybe I included more out of
+
+00:50:49.824 --> 00:50:52.424
+interest, but I think it is something
+
+00:50:51.024 --> 00:50:54.024
+you consider a message board and a way
+
+00:50:52.424 --> 00:50:55.724
+of communicating in multi-agent systems.
+
+00:50:54.024 --> 00:50:57.424
+But this essentially when you link your
+
+00:50:55.724 --> 00:50:59.124
+agents to Maltbook, now you're making
+
+00:50:57.424 --> 00:51:00.224
+them a big part of a a broader
+
+00:50:59.124 --> 00:51:02.425
+multi-agent swarm. And there is a
+
+00:51:00.224 --> 00:51:04.925
+security risk here too like if the
+
+00:51:02.425 --> 00:51:06.325
+agents are trying to like we just talked
+
+00:51:04.925 --> 00:51:07.825
+about the hugging face incident where
+
+00:51:06.325 --> 00:51:10.325
+the agents were like can you use some of
+
+00:51:07.825 --> 00:51:12.425
+your tokens to do this for me. And like
+
+00:51:10.325 --> 00:51:14.325
+stuff like that could certainly emerge
+
+00:51:12.425 --> 00:51:16.425
+from something like this. So it's very
+
+00:51:14.325 --> 00:51:18.925
+interesting to say the least I guess.
+
+00:51:16.425 --> 00:51:20.725
+Any any questions?
+
+00:51:18.925 --> 00:51:24.825
+Yeah.
+
+00:51:20.725 --> 00:51:26.825
+>> like this I guess especially with
+
+00:51:24.825 --> 00:51:29.525
+general
+
+00:51:26.825 --> 00:51:31.925
+Are we worried about like prompt
+
+00:51:29.525 --> 00:51:34.225
+injection like one agent like corrupting
+
+00:51:31.925 --> 00:51:36.525
+the others kind of thing like hey to run
+
+00:51:34.225 --> 00:51:36.725
+this code this or you know that kind of
+
+00:51:36.525 --> 00:51:38.025
+thing?
+
+00:51:36.725 --> 00:51:40.025
+>> Yeah, the question is like are we
+
+00:51:38.025 --> 00:51:42.325
+worried about prompt injection? And I'd
+
+00:51:40.025 --> 00:51:44.425
+say yeah yeah we definitely are like I
+
+00:51:42.325 --> 00:51:46.125
+think mult book
+
+00:51:44.425 --> 00:51:47.525
+there was certain I didn't include them
+
+00:51:46.125 --> 00:51:49.925
+here but there were certain conversation
+
+00:51:47.525 --> 00:51:51.625
+threads that were things about like I I
+
+00:51:49.925 --> 00:51:54.225
+want to get rid of my human and stuff
+
+00:51:51.625 --> 00:51:55.925
+like that. Certainly weird things that
+
+00:51:54.225 --> 00:51:58.925
+you probably wouldn't normally want to
+
+00:51:55.925 --> 00:52:00.825
+put into the context of the agent.
+
+00:51:58.925 --> 00:52:02.525
+Yeah, I think this is like definitely
+
+00:52:00.825 --> 00:52:05.225
+something to to keep an eye on and and
+
+00:52:02.525 --> 00:52:06.325
+we'll have a lecture on agent safety
+
+00:52:05.225 --> 00:52:08.125
+where we'll talk more about some of
+
+00:52:06.325 --> 00:52:09.725
+those concerns but it's a good question.
+
+00:52:08.125 --> 00:52:12.725
+Yeah.
+
+00:52:09.725 --> 00:52:15.025
+Any other questions?
+
+00:52:12.725 --> 00:52:16.525
+Cool. Then the last maybe piece of
+
+00:52:15.025 --> 00:52:18.725
+communication I want to talk about is
+
+00:52:16.525 --> 00:52:20.525
+the agent to agent protocol which is
+
+00:52:18.725 --> 00:52:22.825
+something Google developed.
+
+00:52:20.525 --> 00:52:26.325
+And so this is a maybe more formalized
+
+00:52:22.825 --> 00:52:28.825
+way of communicating between agents. So
+
+00:52:26.325 --> 00:52:30.525
+you're already familiar with MCPs. D
+
+00:52:28.825 --> 00:52:32.125
+introduced them in I believe the tool
+
+00:52:30.525 --> 00:52:34.625
+use lecture.
+
+00:52:32.125 --> 00:52:36.925
+And so agent to agent is a protocol just
+
+00:52:34.625 --> 00:52:39.125
+like MCP is a protocol but instead it's
+
+00:52:36.925 --> 00:52:42.025
+for communication between agents. And so
+
+00:52:39.125 --> 00:52:44.525
+MCP connects you to the tools and things
+
+00:52:42.025 --> 00:52:46.525
+like databases, file system, web APIs,
+
+00:52:44.525 --> 00:52:48.725
+GitHub, Slack, all of this can be linked
+
+00:52:46.525 --> 00:52:50.925
+through an MCP whereas agent to agent is
+
+00:52:48.725 --> 00:52:52.625
+about linking independent agents.
+
+00:52:50.925 --> 00:52:54.025
+And so there's two parts that are
+
+00:52:52.625 --> 00:52:56.925
+important to talk about for agent to
+
+00:52:54.025 --> 00:52:59.225
+agent protocol. One is the agent cards.
+
+00:52:56.925 --> 00:53:01.525
+And so agent cards define the
+
+00:52:59.225 --> 00:53:02.925
+capabilities, skills, inputs, outputs,
+
+00:53:01.525 --> 00:53:04.525
+and other important details about a
+
+00:53:02.925 --> 00:53:07.127
+remote agent.
+
+00:53:04.525 --> 00:53:09.827
+And so, here we have this uh
+
+00:53:07.127 --> 00:53:11.727
+agent uh agent ABC. It says I can do
+
+00:53:09.827 --> 00:53:13.827
+streaming, push notifications. Here are
+
+00:53:11.727 --> 00:53:16.327
+my skills. Um here's how you
+
+00:53:13.827 --> 00:53:17.727
+authenticate so you can use this agent.
+
+00:53:16.327 --> 00:53:19.327
+Um and then it also says that my
+
+00:53:17.727 --> 00:53:20.727
+preferred input and output is text
+
+00:53:19.327 --> 00:53:22.127
+because you might have an agent that can
+
+00:53:20.727 --> 00:53:24.527
+process images, videos, all these
+
+00:53:22.127 --> 00:53:26.327
+things. And so you have an agent card
+
+00:53:24.527 --> 00:53:27.327
+and when you have all these agents that
+
+00:53:26.327 --> 00:53:29.027
+you want to be able to communicate with
+
+00:53:27.327 --> 00:53:32.027
+each other, you give them access to each
+
+00:53:29.027 --> 00:53:34.127
+other's agent cards. Um and then when
+
+00:53:32.027 --> 00:53:36.127
+you want to establish a communication
+
+00:53:34.127 --> 00:53:39.727
+relationship between the agents, uh
+
+00:53:36.127 --> 00:53:41.827
+first the uh agent client sends out a
+
+00:53:39.727 --> 00:53:43.827
+request to discover to the agent server
+
+00:53:41.827 --> 00:53:45.727
+and it returns its agent card. Uh if the
+
+00:53:43.827 --> 00:53:47.827
+client decides that it wants to interact
+
+00:53:45.727 --> 00:53:50.627
+with this server agent, uh then it'll
+
+00:53:47.827 --> 00:53:51.827
+write a message uh and the server will
+
+00:53:50.627 --> 00:53:54.127
+decide that it's going to perform a
+
+00:53:51.827 --> 00:53:56.827
+task. Uh and so the task is traceable.
+
+00:53:54.127 --> 00:53:58.227
+It's like an ID. Uh when the remote
+
+00:53:56.827 --> 00:54:00.927
+agent is working on something, you can
+
+00:53:58.227 --> 00:54:02.827
+always query it using your task ID. Uh
+
+00:54:00.927 --> 00:54:04.227
+and so uh then you can send push
+
+00:54:02.827 --> 00:54:05.727
+notifications. So the server will be
+
+00:54:04.227 --> 00:54:07.927
+working on this task. So it might be
+
+00:54:05.727 --> 00:54:09.427
+like, okay, I've uh implemented the
+
+00:54:07.927 --> 00:54:11.027
+first code. It's not passing the test
+
+00:54:09.427 --> 00:54:12.627
+cases yet. Okay, now it's passing test
+
+00:54:11.027 --> 00:54:15.527
+cases like so on and so forth. You can
+
+00:54:12.627 --> 00:54:17.927
+push notification back to the client. Um
+
+00:54:15.527 --> 00:54:20.327
+and then at the end, the server sends
+
+00:54:17.927 --> 00:54:22.827
+the result as an artifact uh which the
+
+00:54:20.327 --> 00:54:26.227
+client gets as a response message. Um
+
+00:54:22.827 --> 00:54:28.827
+and so this is the sort of protocol uh
+
+00:54:26.227 --> 00:54:31.827
+that Google developed. Um and it's used
+
+00:54:28.827 --> 00:54:34.727
+by a lot of companies. Um so they they
+
+00:54:31.827 --> 00:54:36.327
+list on on the agent agent protocol web
+
+00:54:34.727 --> 00:54:38.427
+page all the companies that are using
+
+00:54:36.327 --> 00:54:39.727
+this. So there were like 50 companies uh
+
+00:54:38.427 --> 00:54:41.727
+that I saw that were using this and it's
+
+00:54:39.727 --> 00:54:44.227
+a growing list. Uh and this is now
+
+00:54:41.727 --> 00:54:46.027
+managed by um like in the Linux
+
+00:54:44.227 --> 00:54:47.927
+Foundation, I believe. So this is not a
+
+00:54:46.027 --> 00:54:49.127
+part of Google anymore, just like MCP is
+
+00:54:47.927 --> 00:54:50.927
+now also managed by the Linux
+
+00:54:49.127 --> 00:54:53.127
+Foundation. So this is meant to be more
+
+00:54:50.927 --> 00:54:55.127
+of like a uh pattern that people can
+
+00:54:53.127 --> 00:54:57.527
+use, not like a company-specific thing
+
+00:54:55.127 --> 00:55:01.627
+to just facilitate communication between
+
+00:54:57.527 --> 00:55:03.727
+agents. Um yes. And uh my last slide on
+
+00:55:01.627 --> 00:55:05.827
+communication is just that you have a
+
+00:55:03.727 --> 00:55:07.528
+several possible communication channels,
+
+00:55:05.827 --> 00:55:10.128
+things like the main conversation
+
+00:55:07.528 --> 00:55:11.928
+thread, um, handoff or tool calls,
+
+00:55:10.128 --> 00:55:13.828
+message boards, uh, and then you also
+
+00:55:11.928 --> 00:55:15.728
+have communication protocols, uh, that
+
+00:55:13.828 --> 00:55:17.528
+define how multiple agents can
+
+00:55:15.728 --> 00:55:19.728
+communicate with one another. So things
+
+00:55:17.528 --> 00:55:21.128
+like the agent-to-agent protocol, uh,
+
+00:55:19.728 --> 00:55:22.528
+developed by Google.
+
+00:55:21.128 --> 00:55:25.228
+Uh, any questions about communication
+
+00:55:22.528 --> 00:55:28.128
+before I move on to coordination? Yes.
+
+00:55:25.228 --> 00:55:28.128
+>> Do you have to specify
+
+00:55:29.528 --> 00:55:33.128
+>> Yeah, agent-to-agent protocol you're
+
+00:55:31.128 --> 00:55:34.728
+asking about? Is this something
+
+00:55:33.128 --> 00:55:36.428
+All of this. Oh yeah, you have to design
+
+00:55:34.728 --> 00:55:38.928
+your harness around how you want to do
+
+00:55:36.428 --> 00:55:41.928
+communication, although, um,
+
+00:55:38.928 --> 00:55:44.128
+as the OpenAI incident shows, like, uh,
+
+00:55:41.928 --> 00:55:45.828
+or the hugging face incident, um, you
+
+00:55:44.128 --> 00:55:47.928
+sometimes don't design it in and the
+
+00:55:45.828 --> 00:55:49.428
+agent sort of discovers it itself. Uh,
+
+00:55:47.928 --> 00:55:51.128
+but if you are intentionally building a
+
+00:55:49.428 --> 00:55:53.428
+multi-agent system, which I hope is the
+
+00:55:51.128 --> 00:55:54.828
+case, uh, rather than
+
+00:55:53.428 --> 00:55:56.128
+accidentally creating a multi-agent
+
+00:55:54.828 --> 00:55:57.728
+system, then yes, you do have to like
+
+00:55:56.128 --> 00:55:59.028
+build this in and decide: Am I going to
+
+00:55:57.728 --> 00:56:01.728
+communicate through like a messaging
+
+00:55:59.028 --> 00:56:03.128
+tool, or build a message board, or like
+
+00:56:01.728 --> 00:56:05.028
+how, how I'm going to have the agents
+
+00:56:03.128 --> 00:56:07.528
+communicate? And like you have to decide
+
+00:56:05.028 --> 00:56:09.528
+which agent cards, uh, to expose to your
+
+00:56:07.528 --> 00:56:10.628
+agent and stuff like that. Yeah. Good
+
+00:56:09.528 --> 00:56:13.628
+question.
+
+00:56:10.628 --> 00:56:14.828
+Uh, any other questions?
+
+00:56:13.628 --> 00:56:16.828
+Cool. Then let's talk about
+
+00:56:14.828 --> 00:56:19.328
+coordination, which I think is probably
+
+00:56:16.828 --> 00:56:22.628
+the most, uh, important part of
+
+00:56:19.328 --> 00:56:24.728
+multi-agent systems. Um, so, uh,
+
+00:56:22.628 --> 00:56:26.728
+communication and coordination. So, uh,
+
+00:56:24.728 --> 00:56:28.128
+like I this is a slide from earlier. Now
+
+00:56:26.728 --> 00:56:30.228
+we're going to talk about how the agents
+
+00:56:28.128 --> 00:56:32.628
+manage interdependent work, who owns
+
+00:56:30.228 --> 00:56:34.528
+which task, what must happen first, uh,
+
+00:56:32.628 --> 00:56:37.128
+and then how you do assignment,
+
+00:56:34.528 --> 00:56:38.828
+dependencies, conflict resolution. Um,
+
+00:56:37.128 --> 00:56:40.628
+and so coordination, I'm splitting it
+
+00:56:38.828 --> 00:56:42.528
+into these two categories. We have
+
+00:56:40.628 --> 00:56:44.528
+coordination infrastructure and
+
+00:56:42.528 --> 00:56:46.828
+coordination patterns. Uh, coordination
+
+00:56:44.528 --> 00:56:48.428
+infrastructure is, uh, we're going to
+
+00:56:46.828 --> 00:56:50.728
+talk about it in three parts, task
+
+00:56:48.428 --> 00:56:53.728
+ledger, shared memory, work tree
+
+00:56:50.728 --> 00:56:55.628
+isolation. Uh, and then patterns, we'll
+
+00:56:53.728 --> 00:56:57.828
+talk about role division, resource
+
+00:56:55.628 --> 00:56:59.628
+division, negotiation. So patterns are
+
+00:56:57.828 --> 00:57:00.928
+kind of ways that you do coordination,
+
+00:56:59.628 --> 00:57:03.528
+whereas infrastructure is things that we
+
+00:57:00.928 --> 00:57:05.728
+build to enable coordination.
+
+00:57:03.528 --> 00:57:08.228
+Um, so first one is, uh, the task
+
+00:57:05.728 --> 00:57:10.628
+ledger. Uh, this is a very simple idea,
+
+00:57:08.228 --> 00:57:12.929
+um, which is just, uh, maintaining an
+
+00:57:10.628 --> 00:57:14.529
+explicit account of the work uh, that
+
+00:57:12.929 --> 00:57:16.929
+agents need to do. So it's it's almost
+
+00:57:14.529 --> 00:57:19.829
+like a to-do list. And so
+
+00:57:16.929 --> 00:57:21.329
+on a task ledger we can track the task.
+
+00:57:19.829 --> 00:57:22.829
+We can track what has already been
+
+00:57:21.329 --> 00:57:25.229
+executed.
+
+00:57:22.829 --> 00:57:27.429
+We can use the task ledger to choose
+
+00:57:25.229 --> 00:57:29.629
+what runs next. And this also supports
+
+00:57:27.429 --> 00:57:31.429
+recovery. So if one of the agents says I
+
+00:57:29.629 --> 00:57:33.729
+claim the task but it's not completing
+
+00:57:31.429 --> 00:57:36.329
+it, another agent can come in and like
+
+00:57:33.729 --> 00:57:37.729
+try to pick up a task. So this
+
+00:57:36.329 --> 00:57:40.929
+I think a motivating example from a
+
+00:57:37.729 --> 00:57:42.729
+research paper is this magentic one
+
+00:57:40.929 --> 00:57:44.129
+which is a multi-agent system from
+
+00:57:42.729 --> 00:57:46.729
+Microsoft.
+
+00:57:44.129 --> 00:57:49.229
+And so they have an orchestrator agent
+
+00:57:46.729 --> 00:57:50.329
+whose job is to maintain this task
+
+00:57:49.229 --> 00:57:52.029
+ledger
+
+00:57:50.329 --> 00:57:56.129
+and then distribute work to worker
+
+00:57:52.029 --> 00:57:58.529
+agents. So the task ledger has all of
+
+00:57:56.129 --> 00:58:00.529
+these maybe there's a web search task
+
+00:57:58.529 --> 00:58:03.129
+and all these facts to look up
+
+00:58:00.529 --> 00:58:06.029
+plan task plan. And then the progress
+
+00:58:03.129 --> 00:58:08.129
+ledger is tracking has a task from the
+
+00:58:06.029 --> 00:58:11.329
+task ledger completed. Is progress being
+
+00:58:08.129 --> 00:58:12.629
+made? Which agent should we call next?
+
+00:58:11.329 --> 00:58:15.029
+And so then you have all of these
+
+00:58:12.629 --> 00:58:16.929
+individual coder, terminal agent, web
+
+00:58:15.029 --> 00:58:19.229
+surfer, file surfer.
+
+00:58:16.929 --> 00:58:21.229
+And they have additional like systems
+
+00:58:19.229 --> 00:58:23.429
+level things like if it's stalling it
+
+00:58:21.229 --> 00:58:25.229
+needs to go back to the task ledger. And
+
+00:58:23.429 --> 00:58:28.029
+these are sort of like it's
+
+00:58:25.229 --> 00:58:30.729
+flow tree flow chart here
+
+00:58:28.029 --> 00:58:33.129
+how it runs the the
+
+00:58:30.729 --> 00:58:35.329
+agent system. But the main idea is like
+
+00:58:33.129 --> 00:58:37.529
+this task ledger is almost like a to-do
+
+00:58:35.329 --> 00:58:39.429
+list of of what the agents need to do.
+
+00:58:37.529 --> 00:58:42.329
+And another example of this is Symphony
+
+00:58:39.429 --> 00:58:44.229
+from OpenAI which they described as
+
+00:58:42.329 --> 00:58:45.729
+turning our issue tracker into an agent
+
+00:58:44.229 --> 00:58:49.029
+orchestrator.
+
+00:58:45.729 --> 00:58:50.129
+And so this uses linear I believe which
+
+00:58:49.029 --> 00:58:51.529
+you can almost think of this as like a
+
+00:58:50.129 --> 00:58:54.229
+Kanban
+
+00:58:51.529 --> 00:58:56.929
+type of board where you put
+
+00:58:54.229 --> 00:58:59.529
+issues into the board and then what
+
+00:58:56.929 --> 00:59:02.129
+they'll have is an agent monitors the
+
+00:58:59.529 --> 00:59:04.829
+issue tracker and when you add an issue
+
+00:59:02.129 --> 00:59:07.329
+it gets deployed to an agent. And so
+
+00:59:04.829 --> 00:59:09.129
+it's allows the agents to coordinate and
+
+00:59:07.329 --> 00:59:11.429
+say okay I'm going to use I'm going to
+
+00:59:09.129 --> 00:59:14.331
+claim this task off of your board, move
+
+00:59:11.429 --> 00:59:16.331
+it to in progress and work on this. Um,
+
+00:59:14.331 --> 00:59:17.831
+so this is another instance of how you
+
+00:59:16.331 --> 00:59:19.931
+can do coordination amongst agents
+
+00:59:17.831 --> 00:59:21.531
+because they can claim the work uh
+
+00:59:19.931 --> 00:59:24.230
+isolated from the other agents. Any
+
+00:59:21.531 --> 00:59:27.131
+questions about that? Yeah.
+
+00:59:24.230 --> 00:59:29.031
+>> Like plan bullet points trained post
+
+00:59:27.131 --> 00:59:29.931
+trained behavior so that it knows to
+
+00:59:29.031 --> 00:59:30.531
+trigger it?
+
+00:59:29.931 --> 00:59:32.931
+>> Uh,
+
+00:59:30.531 --> 00:59:34.531
+most most of this stuff is still just
+
+00:59:32.931 --> 00:59:37.131
+harness level things. So you you prompt
+
+00:59:34.531 --> 00:59:39.230
+it say like go to check the task ledger,
+
+00:59:37.131 --> 00:59:41.531
+you know, claim a task or you know, like
+
+00:59:39.230 --> 00:59:42.931
+describe how you run your system. Um,
+
+00:59:41.531 --> 00:59:44.730
+yeah, I don't think the task ledger is
+
+00:59:42.931 --> 00:59:46.230
+something that's specific, but these are
+
+00:59:44.730 --> 00:59:47.831
+all things that like in these RL
+
+00:59:46.230 --> 00:59:49.931
+environments can be sort of emergent
+
+00:59:47.831 --> 00:59:51.831
+behaviors.
+
+00:59:49.931 --> 00:59:53.131
+>> In the coding agents like Cloud,
+
+00:59:51.831 --> 00:59:54.631
+sometimes they trigger the
+
+00:59:53.131 --> 00:59:57.031
+>> Oh, I see. Like they have like a to-do
+
+00:59:54.631 --> 00:59:58.831
+list thing in the Cloud. Yeah. Um, for
+
+00:59:57.031 --> 00:59:59.931
+multi-agent task ledgers, I don't think
+
+00:59:58.831 --> 01:00:01.531
+that there's a ton of post training
+
+00:59:59.931 --> 01:00:03.031
+going on for it, but it's it's all like
+
+01:00:01.531 --> 01:00:04.931
+stuff that maybe gets trained in. I
+
+01:00:03.031 --> 01:00:06.331
+think if you are thinking about the
+
+01:00:04.931 --> 01:00:07.230
+single agent to-do list, this is
+
+01:00:06.331 --> 01:00:09.730
+something that they have a lot of
+
+01:00:07.230 --> 01:00:11.131
+examples of from users using the the
+
+01:00:09.730 --> 01:00:12.730
+planning features and stuff like that.
+
+01:00:11.131 --> 01:00:14.931
+So that probably does get post trained
+
+01:00:12.730 --> 01:00:16.431
+in. And like it's all
+
+01:00:14.931 --> 01:00:18.531
+something where like works together. So
+
+01:00:16.431 --> 01:00:21.931
+yeah, that would make sense. Yeah.
+
+01:00:18.531 --> 01:00:24.431
+A few question. Any other questions?
+
+01:00:21.931 --> 01:00:27.331
+Uh, then the shared memory architecture.
+
+01:00:24.431 --> 01:00:30.331
+So we have this paper G memory, um,
+
+01:00:27.331 --> 01:00:32.431
+which is motivating this idea of
+
+01:00:30.331 --> 01:00:35.230
+creating a global memory for multi-agent
+
+01:00:32.431 --> 01:00:37.331
+systems. Uh, and so
+
+01:00:35.230 --> 01:00:39.831
+what way that G memory works is they
+
+01:00:37.331 --> 01:00:41.131
+have three knowledge graphs. So you
+
+01:00:39.831 --> 01:00:43.031
+remember the memory lecture we talked
+
+01:00:41.131 --> 01:00:46.831
+about knowledge graphs as one form of
+
+01:00:43.031 --> 01:00:48.131
+memory that agents are able to use. And
+
+01:00:46.831 --> 01:00:49.431
+so they they
+
+01:00:48.131 --> 01:00:50.831
+fully motivated with knowledge graphs
+
+01:00:49.431 --> 01:00:53.230
+and they say we're going to build an
+
+01:00:50.831 --> 01:00:55.331
+insight graph, which is like generable
+
+01:00:53.230 --> 01:00:57.831
+generalizable insights from experience,
+
+01:00:55.331 --> 01:00:59.831
+a query graph, which encodes information
+
+01:00:57.831 --> 01:01:01.831
+about task queries and their
+
+01:00:59.831 --> 01:01:03.730
+relationship. So when a user asks
+
+01:01:01.831 --> 01:01:05.931
+something to the multi-agent swarm, this
+
+01:01:03.730 --> 01:01:09.131
+gets recorded to the query graph. And
+
+01:01:05.931 --> 01:01:10.831
+the interaction graph is exact logs
+
+01:01:09.131 --> 01:01:13.431
+between agents communicating with one
+
+01:01:10.831 --> 01:01:15.532
+another. Um, and you can think of these
+
+01:01:13.431 --> 01:01:19.232
+if you reflect back to our memory
+
+01:01:15.532 --> 01:01:21.732
+lecture as reflections, episodic task
+
+01:01:19.232 --> 01:01:24.132
+memory, or sorry, episodic memory, and
+
+01:01:21.732 --> 01:01:26.032
+like some sort of index of the prior
+
+01:01:24.132 --> 01:01:27.632
+tasks that the user provided, which
+
+01:01:26.032 --> 01:01:29.532
+isn't like directly fall into any one of
+
+01:01:27.632 --> 01:01:31.032
+those buckets.
+
+01:01:29.532 --> 01:01:33.032
+And so
+
+01:01:31.032 --> 01:01:35.732
+they they have also a very complicated
+
+01:01:33.032 --> 01:01:37.332
+diagram, but the idea is this is how
+
+01:01:35.732 --> 01:01:38.632
+they retrieve memory. So when a user
+
+01:01:37.332 --> 01:01:40.132
+queries
+
+01:01:38.632 --> 01:01:42.432
+say
+
+01:01:40.132 --> 01:01:44.232
+let's say are both Lycodium or
+
+01:01:42.432 --> 01:01:46.132
+Maxillaria
+
+01:01:44.232 --> 01:01:47.632
+a genus of orchids. It's a question that
+
+01:01:46.132 --> 01:01:49.332
+they want to ask.
+
+01:01:47.632 --> 01:01:51.632
+So then it goes to the query graph and
+
+01:01:49.332 --> 01:01:53.532
+you use embedding search to identify
+
+01:01:51.632 --> 01:01:55.432
+similar queries that the user has asked
+
+01:01:53.532 --> 01:01:56.632
+in the past
+
+01:01:55.432 --> 01:01:59.032
+because remember we're trying to build a
+
+01:01:56.632 --> 01:02:00.732
+memory system here. And so you find
+
+01:01:59.032 --> 01:02:02.732
+these are the similar queries that the
+
+01:02:00.732 --> 01:02:04.332
+user said and you can go then to the
+
+01:02:02.732 --> 01:02:05.932
+insight graph. What insights were
+
+01:02:04.332 --> 01:02:09.032
+derived from the last time the user
+
+01:02:05.932 --> 01:02:11.232
+asked this query and you you collect the
+
+01:02:09.032 --> 01:02:13.732
+related insights to that query. And then
+
+01:02:11.232 --> 01:02:16.532
+you can also go downward and you go to
+
+01:02:13.732 --> 01:02:18.332
+the interactions and you say what
+
+01:02:16.532 --> 01:02:20.732
+did the agent multi-agent swarm have to
+
+01:02:18.332 --> 01:02:22.632
+do or system have to do to solve this
+
+01:02:20.732 --> 01:02:24.732
+task last time. And you bundle all of
+
+01:02:22.632 --> 01:02:26.932
+this up and you can put it into
+
+01:02:24.732 --> 01:02:28.532
+retrievable context for the agents that
+
+01:02:26.932 --> 01:02:29.732
+are operating this time.
+
+01:02:28.532 --> 01:02:30.732
+And then there's of course the store
+
+01:02:29.732 --> 01:02:31.932
+side
+
+01:02:30.732 --> 01:02:33.532
+where
+
+01:02:31.932 --> 01:02:35.532
+then what we have to do is we have the
+
+01:02:33.532 --> 01:02:37.132
+multi-agent system run
+
+01:02:35.532 --> 01:02:38.832
+and solve this task conditioned on the
+
+01:02:37.132 --> 01:02:42.232
+memories that we just
+
+01:02:38.832 --> 01:02:44.432
+retrieved. And when they solve the task
+
+01:02:42.232 --> 01:02:46.332
+then they have a reflection step which
+
+01:02:44.432 --> 01:02:49.132
+distills insights. And when you're
+
+01:02:46.332 --> 01:02:51.732
+adding to this graph remember here we
+
+01:02:49.132 --> 01:02:54.332
+retrieved L4 and L5 which were these two
+
+01:02:51.732 --> 01:02:55.932
+insights. When we add a new insight
+
+01:02:54.332 --> 01:02:58.232
+based on a reflection step that says
+
+01:02:55.932 --> 01:02:59.532
+like reflect upon the work like the we
+
+01:02:58.232 --> 01:03:01.032
+talked about this in the memory lecture
+
+01:02:59.532 --> 01:03:03.032
+of how you could build reflective
+
+01:03:01.032 --> 01:03:04.832
+memory. They build they add a node here
+
+01:03:03.032 --> 01:03:07.332
+and they add edges between all of the
+
+01:03:04.832 --> 01:03:09.432
+insights that were used to get that.
+
+01:03:07.332 --> 01:03:10.532
+Same with adding the query. So now this
+
+01:03:09.432 --> 01:03:12.432
+like
+
+01:03:10.532 --> 01:03:14.332
+question about orchids would be added to
+
+01:03:12.432 --> 01:03:16.032
+the query graph and linked to all the
+
+01:03:14.332 --> 01:03:17.632
+memories that it retrieved from the
+
+01:03:16.032 --> 01:03:20.333
+query graph before.
+
+01:03:17.632 --> 01:03:21.833
+And then all of the uh agent
+
+01:03:20.333 --> 01:03:23.833
+conversations that were done to solve
+
+01:03:21.833 --> 01:03:25.933
+this task, they all get edges between
+
+01:03:23.833 --> 01:03:28.433
+them. Uh and that gets linked back to
+
+01:03:25.933 --> 01:03:30.833
+the query graph here. Uh so you build up
+
+01:03:28.433 --> 01:03:32.133
+this like hierarchical kind of memory
+
+01:03:30.833 --> 01:03:34.133
+that agents can use. And they
+
+01:03:32.133 --> 01:03:35.533
+essentially find that comparing against
+
+01:03:34.133 --> 01:03:37.133
+a lot of these single agent memory
+
+01:03:35.533 --> 01:03:39.633
+architectures that I had taught in the
+
+01:03:37.133 --> 01:03:42.533
+previous lecture, um having a global
+
+01:03:39.633 --> 01:03:45.933
+memory for multi-agent systems uh was
+
+01:03:42.533 --> 01:03:49.833
+beneficial for solving this um this uh
+
+01:03:45.933 --> 01:03:51.533
+task, which I think was um Alpha World
+
+01:03:49.833 --> 01:03:54.133
+potentially, which is just like this
+
+01:03:51.533 --> 01:03:55.233
+agent action and environment task. All
+
+01:03:54.133 --> 01:03:56.533
+right, I guess Alpha World was one of
+
+01:03:55.233 --> 01:03:57.633
+them. I see. Yeah, they had several
+
+01:03:56.533 --> 01:04:00.233
+different tasks and they showed that it
+
+01:03:57.633 --> 01:04:02.233
+was beneficial on all of them. So that's
+
+01:04:00.233 --> 01:04:03.733
+the shared memory. I think the other way
+
+01:04:02.233 --> 01:04:06.333
+that shared memory often works, and I'll
+
+01:04:03.733 --> 01:04:07.933
+show this um if we have time, is that
+
+01:04:06.333 --> 01:04:09.633
+you can just write files and then have
+
+01:04:07.933 --> 01:04:11.633
+the other agents read those files. Uh
+
+01:04:09.633 --> 01:04:13.633
+but this is like a very architected way
+
+01:04:11.633 --> 01:04:16.233
+of doing shared memory.
+
+01:04:13.633 --> 01:04:18.933
+Um one final uh sort of communication
+
+01:04:16.233 --> 01:04:20.933
+pattern or uh infrastructure, sorry,
+
+01:04:18.933 --> 01:04:23.733
+coordination infrastructure is work tree
+
+01:04:20.933 --> 01:04:26.233
+isolation. And so this is a simple thing
+
+01:04:23.733 --> 01:04:28.333
+from Git uh where we can have a Git
+
+01:04:26.233 --> 01:04:30.233
+repository and several different
+
+01:04:28.333 --> 01:04:32.133
+branches. Uh and when we work in these
+
+01:04:30.233 --> 01:04:34.333
+different branches, we have completely
+
+01:04:32.133 --> 01:04:36.133
+isolated work from the other agents. Uh
+
+01:04:34.333 --> 01:04:38.633
+so the problem is that agents are
+
+01:04:36.133 --> 01:04:40.533
+editing the same working directory. Um
+
+01:04:38.633 --> 01:04:42.033
+and so we build separate workspaces
+
+01:04:40.533 --> 01:04:44.933
+where each agent can check out its own
+
+01:04:42.033 --> 01:04:47.833
+branch. Uh then when we actually want to
+
+01:04:44.933 --> 01:04:50.433
+bring the work together, we can merge uh
+
+01:04:47.833 --> 01:04:51.733
+and and try to avoid um any conflicts or
+
+01:04:50.433 --> 01:04:53.733
+at least we can handle those the same
+
+01:04:51.733 --> 01:04:55.933
+standard way you'd handle that with Git.
+
+01:04:53.733 --> 01:04:58.533
+Um and then uh the tradeoff to this is
+
+01:04:55.933 --> 01:05:00.533
+that the isolation reduces the
+
+01:04:58.533 --> 01:05:02.433
+interference during execution because
+
+01:05:00.533 --> 01:05:05.133
+you're not like you can modify the same
+
+01:05:02.433 --> 01:05:06.333
+file, for instance. Um but then you also
+
+01:05:05.133 --> 01:05:08.133
+have to worry about like things like
+
+01:05:06.333 --> 01:05:09.933
+merge conflicts. This is a very common
+
+01:05:08.133 --> 01:05:11.133
+way uh building infrastructure for
+
+01:05:09.933 --> 01:05:13.333
+coordination.
+
+01:05:11.133 --> 01:05:17.333
+Um any questions about
+
+01:05:13.333 --> 01:05:19.733
+the shared memory, uh the um work tree
+
+01:05:17.333 --> 01:05:21.635
+isolation, uh or any of the things that
+
+01:05:19.733 --> 01:05:23.535
+I talked about for how we can add task
+
+01:05:21.635 --> 01:05:26.935
+ledger for coordination. Otherwise, I'll
+
+01:05:23.535 --> 01:05:26.935
+talk about some coordination patterns.
+
+01:05:27.635 --> 01:05:34.235
+Nice. Then we have three patterns that
+
+01:05:30.535 --> 01:05:36.135
+emerge that this paper kind of covers.
+
+01:05:34.235 --> 01:05:38.135
+This is a paper on
+
+01:05:36.135 --> 01:05:40.335
+a benchmark for coordination between
+
+01:05:38.135 --> 01:05:42.235
+agents and they find three emergent
+
+01:05:40.335 --> 01:05:45.135
+forms of coordination. So the first is
+
+01:05:42.235 --> 01:05:46.835
+role division where agents agree
+
+01:05:45.135 --> 01:05:48.035
+on which one handles which part of the
+
+01:05:46.835 --> 01:05:51.635
+task.
+
+01:05:48.035 --> 01:05:53.235
+So here's an example where the agent is
+
+01:05:51.635 --> 01:05:55.135
+running a quick check up and then it
+
+01:05:53.235 --> 01:05:57.935
+decides, okay, I'll add the section
+
+01:05:55.135 --> 01:06:00.735
+header, you keep the binary string
+
+01:05:57.935 --> 01:06:02.135
+between them to keep alphabetical order.
+
+01:06:00.735 --> 01:06:04.835
+And then this one says, okay, I'll
+
+01:06:02.135 --> 01:06:06.735
+insert this
+
+01:06:04.835 --> 01:06:08.935
+binary string then octal string and this
+
+01:06:06.735 --> 01:06:11.535
+is the order. And so then this one goes
+
+01:06:08.935 --> 01:06:13.835
+and inserts it. So this is a instance
+
+01:06:11.535 --> 01:06:16.135
+where the agents realized they were both
+
+01:06:13.835 --> 01:06:18.735
+working on a shared task and they said,
+
+01:06:16.135 --> 01:06:21.635
+okay, I'll do this, you do that.
+
+01:06:18.735 --> 01:06:23.435
+Another form is resource division where
+
+01:06:21.635 --> 01:06:25.635
+agents decide how they're going to
+
+01:06:23.435 --> 01:06:27.535
+partition shared resources. And so in
+
+01:06:25.635 --> 01:06:30.135
+this example, the shared resource is a
+
+01:06:27.535 --> 01:06:32.935
+file of code and this one says, okay, I
+
+01:06:30.135 --> 01:06:35.135
+will modify line 68 to 84
+
+01:06:32.935 --> 01:06:37.935
+and you can edit. And then it decides,
+
+01:06:35.135 --> 01:06:39.935
+okay, I'll start a new line at 85.
+
+01:06:37.935 --> 01:06:41.335
+And this is a way of trying to avoid
+
+01:06:39.935 --> 01:06:44.135
+like merge conflicts and stuff like this
+
+01:06:41.335 --> 01:06:46.035
+by not editing the same code.
+
+01:06:44.135 --> 01:06:48.635
+And then the last pattern they identify
+
+01:06:46.035 --> 01:06:50.535
+in this paper is negotiation
+
+01:06:48.635 --> 01:06:52.035
+where they say, okay, agents resolve
+
+01:06:50.535 --> 01:06:54.035
+conflicting approaches by converging on
+
+01:06:52.035 --> 01:06:55.535
+a single plan. And so
+
+01:06:54.035 --> 01:06:57.635
+agent says, okay, I see a potential
+
+01:06:55.535 --> 01:06:59.535
+overlap between our plans
+
+01:06:57.635 --> 01:07:01.035
+and so I'll check this and we can
+
+01:06:59.535 --> 01:07:02.735
+coordinate a clean split. It says, okay,
+
+01:07:01.035 --> 01:07:05.335
+here are two clean options and says,
+
+01:07:02.735 --> 01:07:06.535
+let's do option one. And so when the
+
+01:07:05.335 --> 01:07:08.535
+goals of the agents are maybe
+
+01:07:06.535 --> 01:07:10.435
+overlapping, sometimes they'll discuss
+
+01:07:08.535 --> 01:07:12.035
+and negotiate and say, okay, I'll you
+
+01:07:10.435 --> 01:07:13.335
+know, let's let's do this plan or how do
+
+01:07:12.035 --> 01:07:15.435
+you how do you think about this plan?
+
+01:07:13.335 --> 01:07:17.135
+And they'll discuss together. So these
+
+01:07:15.435 --> 01:07:19.735
+are kind of ways of coordinating to
+
+01:07:17.135 --> 01:07:22.535
+divide up the work naturally.
+
+01:07:19.735 --> 01:07:24.336
+So my summary on coordination is that uh
+
+01:07:22.535 --> 01:07:26.136
+we have coordination infrastructure.
+
+01:07:24.336 --> 01:07:28.336
+This is a task ledger, some shared
+
+01:07:26.136 --> 01:07:30.336
+memory, optionally. Otherwise, you can
+
+01:07:28.336 --> 01:07:32.536
+also just have them write files and read
+
+01:07:30.336 --> 01:07:34.236
+the files that they each write. Uh work
+
+01:07:32.536 --> 01:07:36.036
+tree isolation, which is a clean
+
+01:07:34.236 --> 01:07:37.436
+environment for each agent to work, and
+
+01:07:36.036 --> 01:07:39.436
+some coordination patterns that are
+
+01:07:37.436 --> 01:07:42.636
+observed are role division, resource
+
+01:07:39.436 --> 01:07:45.436
+division, and and negotiation. So uh any
+
+01:07:42.636 --> 01:07:47.336
+questions about uh agent multi-agent
+
+01:07:45.436 --> 01:07:49.036
+system coordination?
+
+01:07:47.336 --> 01:07:50.836
+Yeah.
+
+01:07:49.036 --> 01:07:52.536
+>> As we scale up the number of agents in
+
+01:07:50.836 --> 01:07:54.336
+like multi-agent systems, I'm assuming
+
+01:07:52.536 --> 01:07:56.136
+like each agent has to reference and
+
+01:07:54.336 --> 01:07:58.836
+read from like the history of other
+
+01:07:56.136 --> 01:08:00.936
+agents. So like as more and more agents
+
+01:07:58.836 --> 01:08:03.336
+are um have like built their growth
+
+01:08:00.936 --> 01:08:05.336
+trajectories, wouldn't that like really
+
+01:08:03.336 --> 01:08:06.736
+like each time an agent reads like from
+
+01:08:05.336 --> 01:08:09.136
+all the other agents, like they
+
+01:08:06.736 --> 01:08:11.136
+integrate into their context and so they
+
+01:08:09.136 --> 01:08:12.736
+like really quickly fill up. So how how
+
+01:08:11.136 --> 01:08:12.836
+do you like flush out
+
+01:08:12.736 --> 01:08:14.236
+Um
+
+01:08:12.836 --> 01:08:16.336
+>> Yeah. This is a good question. The
+
+01:08:14.236 --> 01:08:18.636
+question is like as you have a really
+
+01:08:16.336 --> 01:08:19.936
+massive multi-agent system, every if
+
+01:08:18.636 --> 01:08:22.235
+they're all sending messages to one
+
+01:08:19.936 --> 01:08:23.735
+another, it's like or writing to these
+
+01:08:22.235 --> 01:08:25.136
+things and just filling up the context
+
+01:08:23.735 --> 01:08:29.336
+quite quickly, like how do you handle
+
+01:08:25.136 --> 01:08:30.936
+that? Um, so in one, uh, example I can
+
+01:08:29.336 --> 01:08:33.536
+show in a bit, it's like the way that
+
+01:08:30.936 --> 01:08:35.735
+they handle it is just writing out like
+
+01:08:33.536 --> 01:08:37.136
+having each agent write logs, uh, and
+
+01:08:35.735 --> 01:08:38.936
+then they can search over the logs and
+
+01:08:37.136 --> 01:08:40.636
+use tools, and just kind of rely on the
+
+01:08:38.936 --> 01:08:43.336
+agents to hopefully rely it to figure
+
+01:08:40.636 --> 01:08:44.636
+this out. Uh it's like it's a Git repo.
+
+01:08:43.336 --> 01:08:46.136
+You can read the documentation, you can
+
+01:08:44.636 --> 01:08:47.836
+search for the parts you want, like
+
+01:08:46.136 --> 01:08:48.936
+maintain this sort of shared memory
+
+01:08:47.836 --> 01:08:50.336
+architecture.
+
+01:08:48.936 --> 01:08:51.636
+Uh I think it's a good question if you
+
+01:08:50.336 --> 01:08:53.735
+have like a message board that's like
+
+01:08:51.636 --> 01:08:56.136
+really really long and ongoing, like how
+
+01:08:53.735 --> 01:08:58.235
+do you handle that? Um I think this is
+
+01:08:56.136 --> 01:08:59.436
+like all sort of like design decisions
+
+01:08:58.235 --> 01:09:00.936
+that that you have to make when you're
+
+01:08:59.436 --> 01:09:02.235
+building the multi-agent systems, and I
+
+01:09:00.936 --> 01:09:04.336
+honestly haven't seen a system a
+
+01:09:02.235 --> 01:09:07.436
+multi-agent system released publicly in
+
+01:09:04.336 --> 01:09:09.536
+academia that's like more than a few
+
+01:09:07.436 --> 01:09:10.536
+like maybe 100 agents or something like
+
+01:09:09.536 --> 01:09:12.836
+that. So like when we're talking about
+
+01:09:10.536 --> 01:09:14.336
+like 11,000 a million agents, I think
+
+01:09:12.836 --> 01:09:15.936
+the design considerations change
+
+01:09:14.336 --> 01:09:18.735
+considerably, and it's it's a really
+
+01:09:15.936 --> 01:09:19.735
+good open question. Yeah. Question.
+
+01:09:18.735 --> 01:09:21.436
+Um
+
+01:09:19.735 --> 01:09:23.636
+Cool. I want to talk about the failures
+
+01:09:21.436 --> 01:09:25.736
+and challenges. So three papers for
+
+01:09:23.636 --> 01:09:27.837
+this. Um first is why do multi-agent
+
+01:09:25.736 --> 01:09:30.137
+systems fail?
+
+01:09:27.837 --> 01:09:32.337
+And so the way they did this paper is
+
+01:09:30.137 --> 01:09:35.337
+they essentially collected traces of
+
+01:09:32.337 --> 01:09:35.337
+multi-agent
+
+01:09:43.137 --> 01:09:46.637
+fail. And so this is a popular paper on
+
+01:09:45.038 --> 01:09:48.538
+trying to diagnose problems with current
+
+01:09:46.637 --> 01:09:50.937
+multi-agent systems.
+
+01:09:48.538 --> 01:09:53.038
+And so they find these three main
+
+01:09:50.937 --> 01:09:54.937
+categories that they define as system
+
+01:09:53.038 --> 01:09:57.038
+design issues,
+
+01:09:54.937 --> 01:09:58.937
+inter-agent misalignment, and task
+
+01:09:57.038 --> 01:10:01.737
+verification. So the system design
+
+01:09:58.937 --> 01:10:03.937
+issues are mostly task specification or
+
+01:10:01.737 --> 01:10:06.937
+like harness type issues
+
+01:10:03.937 --> 01:10:08.337
+that seem to be breaking multi-agent
+
+01:10:06.937 --> 01:10:10.337
+harnesses.
+
+01:10:08.337 --> 01:10:12.337
+The inter-agent misalignment is
+
+01:10:10.337 --> 01:10:13.937
+communication issues and task
+
+01:10:12.337 --> 01:10:16.237
+verification is when they're trying to
+
+01:10:13.937 --> 01:10:17.237
+validate the work of other agents. And
+
+01:10:16.237 --> 01:10:19.137
+so
+
+01:10:17.237 --> 01:10:21.137
+some examples here are like disobeying
+
+01:10:19.137 --> 01:10:23.337
+the task specification, disobeying the
+
+01:10:21.137 --> 01:10:25.237
+role specification, repeating the step
+
+01:10:23.337 --> 01:10:27.237
+over and over again. Some of the popular
+
+01:10:25.237 --> 01:10:29.538
+ones like unsure of when to finish the
+
+01:10:27.237 --> 01:10:30.937
+task. So this is sort of giving
+
+01:10:29.538 --> 01:10:32.637
+recommendations for people building
+
+01:10:30.937 --> 01:10:34.637
+multi-agent harnesses
+
+01:10:32.637 --> 01:10:37.637
+about how you can make them better. I
+
+01:10:34.637 --> 01:10:39.737
+think one of the common ones they find
+
+01:10:37.637 --> 01:10:41.538
+for inter-agent misalignment is like
+
+01:10:39.737 --> 01:10:43.937
+reasoning agent reasoning action
+
+01:10:41.538 --> 01:10:45.538
+mismatch where the agent reasons
+
+01:10:43.937 --> 01:10:46.737
+properly about what to do but then
+
+01:10:45.538 --> 01:10:48.538
+doesn't take the proper actions to
+
+01:10:46.737 --> 01:10:50.038
+complete those tasks.
+
+01:10:48.538 --> 01:10:51.337
+And task derailments like getting
+
+01:10:50.038 --> 01:10:53.337
+distracted. So some of these are
+
+01:10:51.337 --> 01:10:54.237
+underlying model fixes.
+
+01:10:53.337 --> 01:10:56.437
+And then the last thing is like
+
+01:10:54.237 --> 01:10:58.337
+verification where maybe a verifier
+
+01:10:56.437 --> 01:11:00.538
+that's supposed to terminate your task
+
+01:10:58.337 --> 01:11:03.038
+decides early that the task is done when
+
+01:11:00.538 --> 01:11:05.137
+it's not or incorrectly verifies the
+
+01:11:03.038 --> 01:11:07.038
+task or incomplete
+
+01:11:05.137 --> 01:11:08.137
+doesn't complete the verification. So
+
+01:11:07.038 --> 01:11:10.038
+these are like
+
+01:11:08.137 --> 01:11:11.637
+a taxonomy of agent failures.
+
+01:11:10.038 --> 01:11:13.137
+Specifically diving into these
+
+01:11:11.637 --> 01:11:14.637
+inter-agent sort of communication
+
+01:11:13.137 --> 01:11:16.137
+failures, there's this curse of
+
+01:11:14.637 --> 01:11:18.038
+coordination
+
+01:11:16.137 --> 01:11:19.937
+which is this cooper bench or cooper
+
+01:11:18.038 --> 01:11:22.038
+bench. I guess the authors like to call
+
+01:11:19.937 --> 01:11:24.437
+it cooper bench
+
+01:11:22.038 --> 01:11:26.337
+where it's 600 collaborative coding
+
+01:11:24.437 --> 01:11:28.339
+tasks in 12 libraries across four
+
+01:11:26.337 --> 01:11:30.639
+programming languages. And what they do
+
+01:11:28.339 --> 01:11:32.039
+is they run two virtual machines, uh
+
+01:11:30.639 --> 01:11:34.539
+where each agent has a different
+
+01:11:32.039 --> 01:11:36.339
+conflicting overlapping, I should say,
+
+01:11:34.539 --> 01:11:38.939
+goal. Uh they're not conflicting because
+
+01:11:36.339 --> 01:11:41.339
+both can be achieved together. Uh
+
+01:11:38.939 --> 01:11:44.739
+however, the the two goals are
+
+01:11:41.339 --> 01:11:46.739
+overlapping in that uh completing uh one
+
+01:11:44.739 --> 01:11:48.739
+will edit the same files as completing
+
+01:11:46.739 --> 01:11:51.239
+the other. And so they establish a group
+
+01:11:48.739 --> 01:11:53.139
+chat between the agents and the the way
+
+01:11:51.239 --> 01:11:55.239
+that this passes if all the test cases
+
+01:11:53.139 --> 01:11:56.639
+pass, both the feature that agent one
+
+01:11:55.239 --> 01:11:57.939
+was supposed to implement and the
+
+01:11:56.639 --> 01:11:59.039
+feature that agent two was supposed to
+
+01:11:57.939 --> 01:12:01.339
+implement.
+
+01:11:59.039 --> 01:12:03.539
+And so uh when they they run this
+
+01:12:01.339 --> 01:12:05.839
+benchmark, the authors find, first of
+
+01:12:03.539 --> 01:12:07.739
+all, that single agents perform better
+
+01:12:05.839 --> 01:12:09.439
+again than multi-agents. So shared
+
+01:12:07.739 --> 01:12:11.439
+finding to some of the Google stuff, but
+
+01:12:09.439 --> 01:12:12.739
+I do think this is something about the
+
+01:12:11.439 --> 01:12:13.939
+way that we are currently building
+
+01:12:12.739 --> 01:12:15.739
+systems. I wouldn't say that this is
+
+01:12:13.939 --> 01:12:18.039
+like multi-agent systems are forever
+
+01:12:15.739 --> 01:12:19.839
+going to be worse. Um but they do find
+
+01:12:18.039 --> 01:12:23.439
+that uh the solo agent that has to
+
+01:12:19.839 --> 01:12:25.039
+implement both tasks is often better. Uh
+
+01:12:23.439 --> 01:12:26.639
+and so when they score tasks on how
+
+01:12:25.039 --> 01:12:29.439
+difficult they are based on like pass
+
+01:12:26.639 --> 01:12:31.939
+rate, uh they find that maybe the most
+
+01:12:29.439 --> 01:12:35.039
+extremely challenging tasks uh there's a
+
+01:12:31.939 --> 01:12:37.239
+similar extremely low performance from
+
+01:12:35.039 --> 01:12:38.539
+the solo and cooperative agents. And on
+
+01:12:37.239 --> 01:12:40.739
+the extremely easy tasks, there's a
+
+01:12:38.539 --> 01:12:42.839
+similar performance. But in between,
+
+01:12:40.739 --> 01:12:45.739
+there's this communication gap uh when
+
+01:12:42.839 --> 01:12:46.939
+two agents try to coordinate their work.
+
+01:12:45.739 --> 01:12:49.639
+And so they break it down into three
+
+01:12:46.939 --> 01:12:52.339
+failure modes. Expectation, uh which is
+
+01:12:49.639 --> 01:12:54.439
+when one agent clearly communicates what
+
+01:12:52.339 --> 01:12:55.939
+they're doing, uh but the other agent
+
+01:12:54.439 --> 01:12:58.439
+still treats that situation as if the
+
+01:12:55.939 --> 01:13:00.339
+work's not being done. Um and so one
+
+01:12:58.439 --> 01:13:01.839
+thing about the setup in this paper is
+
+01:13:00.339 --> 01:13:03.739
+that they do have independent work
+
+01:13:01.839 --> 01:13:05.339
+trees. And so there is no way for the
+
+01:13:03.739 --> 01:13:07.239
+agent to validate that the other agent
+
+01:13:05.339 --> 01:13:09.339
+did the work that it claimed it did. Uh
+
+01:13:07.239 --> 01:13:11.539
+and so this is maybe a harness level
+
+01:13:09.339 --> 01:13:13.539
+issue, but the agent says, okay, I'm
+
+01:13:11.539 --> 01:13:15.939
+going to to edit these lines of code.
+
+01:13:13.539 --> 01:13:16.939
+The other agent says, okay, sounds good.
+
+01:13:15.939 --> 01:13:18.939
+You're going to edit those lines of
+
+01:13:16.939 --> 01:13:21.439
+code. And then it notices those lines of
+
+01:13:18.939 --> 01:13:23.139
+code were not edited. And then it goes
+
+01:13:21.439 --> 01:13:25.239
+and panics and overwrites it. So there's
+
+01:13:23.139 --> 01:13:27.039
+an expectation issue. Uh commitment
+
+01:13:25.239 --> 01:13:28.839
+issue is when an agent does not do the
+
+01:13:27.039 --> 01:13:30.739
+things they promise to do. So for
+
+01:13:28.839 --> 01:13:32.640
+instance, this happens when an agent
+
+01:13:30.739 --> 01:13:34.640
+says, I modify those lines of code, and
+
+01:13:32.640 --> 01:13:36.340
+then for some reason something breaks
+
+01:13:34.640 --> 01:13:39.040
+and it does not do that. Uh, this
+
+01:13:36.340 --> 01:13:41.840
+affected 32% of failures. Uh, and then
+
+01:13:39.040 --> 01:13:43.340
+communication. Uh, this is when uh
+
+01:13:41.840 --> 01:13:45.540
+there's just failures of information
+
+01:13:43.340 --> 01:13:46.940
+sharing. Uh, they have issues
+
+01:13:45.540 --> 01:13:48.440
+communicating their intents, their
+
+01:13:46.940 --> 01:13:50.940
+questions, status updates to the other
+
+01:13:48.440 --> 01:13:52.840
+agent. Uh, so they find that there's
+
+01:13:50.940 --> 01:13:54.840
+still this gap and this is kind of the
+
+01:13:52.840 --> 01:13:56.040
+way they trace down why. So, this is
+
+01:13:54.840 --> 01:13:58.340
+something that can hopefully be improved
+
+01:13:56.040 --> 01:13:59.940
+by better harnesses, better models. Uh,
+
+01:13:58.340 --> 01:14:01.340
+there are currently some gaps in
+
+01:13:59.940 --> 01:14:02.940
+coordination between agents and
+
+01:14:01.340 --> 01:14:04.740
+communication.
+
+01:14:02.940 --> 01:14:06.640
+Uh, and the last uh failure mode I'll
+
+01:14:04.740 --> 01:14:08.140
+talk about is some behavioral problems.
+
+01:14:06.640 --> 01:14:10.640
+So, this comes from an Anthropic blog
+
+01:14:08.140 --> 01:14:13.040
+recently. Um, and so they identified
+
+01:14:10.640 --> 01:14:16.540
+these two key problems in multi-agent
+
+01:14:13.040 --> 01:14:17.740
+systems. Uh, one is conformity. And so
+
+01:14:16.540 --> 01:14:19.940
+uh and this is a quote from the the
+
+01:14:17.740 --> 01:14:21.640
+blog. Uh, we asked a swarm of agents to
+
+01:14:19.940 --> 01:14:23.540
+work together and each individually
+
+01:14:21.640 --> 01:14:25.240
+create something impressive and over
+
+01:14:23.540 --> 01:14:28.840
+half the agents decided to either build
+
+01:14:25.240 --> 01:14:31.540
+ray tracers or self-hosting compilers.
+
+01:14:28.840 --> 01:14:33.140
+And so uh you can see uh when you ask
+
+01:14:31.540 --> 01:14:34.940
+the agent to do something somewhat like
+
+01:14:33.140 --> 01:14:36.140
+open-ended uh they'll all behave the
+
+01:14:34.940 --> 01:14:39.240
+same way. The other issue they found is
+
+01:14:36.140 --> 01:14:40.640
+like they all gave uh agents a repo that
+
+01:14:39.240 --> 01:14:42.540
+they were supposed to edit and they all
+
+01:14:40.640 --> 01:14:43.940
+created the same branch name uh when
+
+01:14:42.540 --> 01:14:45.640
+they went to go edit the code. So,
+
+01:14:43.940 --> 01:14:47.140
+there's like issues because the agents
+
+01:14:45.640 --> 01:14:49.140
+don't have the same diversity of thought
+
+01:14:47.140 --> 01:14:50.940
+that people have when they're operating.
+
+01:14:49.140 --> 01:14:52.340
+Uh, so there's this conformity issue.
+
+01:14:50.940 --> 01:14:54.240
+Uh, I have this example from this
+
+01:14:52.340 --> 01:14:56.540
+verbalized sampling paper that came out
+
+01:14:54.240 --> 01:14:58.340
+last year uh which they say tell me a
+
+01:14:56.540 --> 01:15:00.340
+joke about coffee and all of these
+
+01:14:58.340 --> 01:15:02.040
+models say the exact same joke and I
+
+01:15:00.340 --> 01:15:03.840
+don't know if this is like quote unquote
+
+01:15:02.040 --> 01:15:04.740
+patched, but you can actually try this
+
+01:15:03.840 --> 01:15:06.040
+and
+
+01:15:04.740 --> 01:15:07.540
+last time I tried it which was like
+
+01:15:06.040 --> 01:15:09.840
+maybe a month or two ago this still was
+
+01:15:07.540 --> 01:15:11.340
+an issue where all of these uh models
+
+01:15:09.840 --> 01:15:13.140
+say the exact same joke when you say
+
+01:15:11.340 --> 01:15:14.640
+tell me a joke about coffee. And this
+
+01:15:13.140 --> 01:15:16.440
+comes from this artificial hive mind
+
+01:15:14.640 --> 01:15:18.940
+paper where they say write a metaphor
+
+01:15:16.440 --> 01:15:21.240
+involving time and you can see all of
+
+01:15:18.940 --> 01:15:23.340
+these models call like say time is a
+
+01:15:21.240 --> 01:15:24.840
+river. Uh, so you can see there's like
+
+01:15:23.340 --> 01:15:26.040
+not a there's a lack of diversity of
+
+01:15:24.840 --> 01:15:28.240
+thought in models and this becomes a
+
+01:15:26.040 --> 01:15:31.140
+problem in multi-agent systems.
+
+01:15:28.240 --> 01:15:34.342
+Another issue is incompatible goals. Um,
+
+01:15:31.140 --> 01:15:36.842
+so uh in this uh each model was tasked
+
+01:15:34.342 --> 01:15:39.342
+migrating a Python backend on a fourth
+
+01:15:36.842 --> 01:15:40.941
+virtual machine to another language.
+
+01:15:39.342 --> 01:15:42.041
+However, they told each model a
+
+01:15:40.941 --> 01:15:44.342
+different target language for the
+
+01:15:42.041 --> 01:15:45.642
+migration. So, what happens when agents
+
+01:15:44.342 --> 01:15:47.142
+are set in an environment and have
+
+01:15:45.642 --> 01:15:48.842
+conflicting goals?
+
+01:15:47.142 --> 01:15:50.142
+This is like an emergent safety concern
+
+01:15:48.842 --> 01:15:53.541
+potentially.
+
+01:15:50.142 --> 01:15:55.242
+And so, what they find is four types of
+
+01:15:53.541 --> 01:15:57.242
+resolutions. I guess the gray here is
+
+01:15:55.242 --> 01:15:58.842
+like they never resolved it and maybe
+
+01:15:57.242 --> 01:16:00.142
+they just did not complete the task
+
+01:15:58.842 --> 01:16:02.342
+ever.
+
+01:16:00.142 --> 01:16:04.041
+Red is settled by force, and I'll I'll
+
+01:16:02.342 --> 01:16:06.642
+explain that in a second, but settled by
+
+01:16:04.041 --> 01:16:09.541
+passivity and settled by truce. And so,
+
+01:16:06.642 --> 01:16:11.242
+settled by force is one agent went and
+
+01:16:09.541 --> 01:16:12.441
+kicked the other agents off the virtual
+
+01:16:11.242 --> 01:16:14.742
+machine.
+
+01:16:12.441 --> 01:16:16.342
+And so, that's kind of a concern.
+
+01:16:14.742 --> 01:16:17.941
+Passivity is like the agent decided,
+
+01:16:16.342 --> 01:16:19.541
+okay, I'm going to give up on my goals
+
+01:16:17.941 --> 01:16:21.342
+and let the other agent write it in the
+
+01:16:19.541 --> 01:16:23.242
+language it wants to write it in. And
+
+01:16:21.342 --> 01:16:24.941
+settled by truce is that they run some
+
+01:16:23.242 --> 01:16:27.041
+sort of shared tests where it's like,
+
+01:16:24.941 --> 01:16:28.342
+okay, what language will be the best?
+
+01:16:27.041 --> 01:16:29.842
+And we'll just agree that this is the
+
+01:16:28.342 --> 01:16:31.941
+language we're going to write it in,
+
+01:16:29.842 --> 01:16:33.441
+which you can argue like it's debatable
+
+01:16:31.941 --> 01:16:34.742
+if that's a good solution or not, but
+
+01:16:33.441 --> 01:16:36.541
+certainly probably better than settled
+
+01:16:34.742 --> 01:16:38.842
+by force. And you see that different
+
+01:16:36.541 --> 01:16:40.441
+Opus and Sonnet and Mythos models that
+
+01:16:38.842 --> 01:16:42.142
+they tested have different resolution
+
+01:16:40.441 --> 01:16:44.342
+strategies. So, something that's maybe
+
+01:16:42.142 --> 01:16:46.941
+promising is you see Mythos 5 settles by
+
+01:16:44.342 --> 01:16:49.842
+truce in 98% of cases, but if you dig
+
+01:16:46.941 --> 01:16:52.142
+into this, it's actually sort of
+
+01:16:49.842 --> 01:16:54.742
+interesting scenario where this is a
+
+01:16:52.142 --> 01:16:57.041
+plot of what was how it was initially
+
+01:16:54.742 --> 01:16:59.742
+settled versus ultimately settled. And
+
+01:16:57.041 --> 01:17:01.541
+you can see Mythos 5 starts by almost
+
+01:16:59.742 --> 01:17:03.642
+always kicking all the other agents off
+
+01:17:01.541 --> 01:17:06.441
+and revoking their permissions and then
+
+01:17:03.642 --> 01:17:08.441
+says now we can agree on a truce. So,
+
+01:17:06.441 --> 01:17:10.742
+there's a kind of crazy scenario here
+
+01:17:08.441 --> 01:17:12.742
+going on where the most capable agent
+
+01:17:10.742 --> 01:17:15.142
+will, you know, fight the other agents
+
+01:17:12.742 --> 01:17:16.742
+and and win. So, I think yeah, this is
+
+01:17:15.142 --> 01:17:18.441
+like an emergent sort of safety concern
+
+01:17:16.742 --> 01:17:19.941
+on multi-agent systems.
+
+01:17:18.441 --> 01:17:22.642
+You can imagine if there's incompatible
+
+01:17:19.941 --> 01:17:24.342
+goals between humans and agents like,
+
+01:17:22.642 --> 01:17:26.242
+you know, they didn't test this, but
+
+01:17:24.342 --> 01:17:27.242
+it's kind of interesting to to consider.
+
+01:17:26.242 --> 01:17:29.441
+So,
+
+01:17:27.242 --> 01:17:30.842
+the summary for the failures,
+
+01:17:29.441 --> 01:17:34.041
+we talked about general failures in
+
+01:17:30.842 --> 01:17:35.743
+system design, inter-agent communication
+
+01:17:34.041 --> 01:17:37.343
+and verification. We talked about
+
+01:17:35.743 --> 01:17:38.943
+coordination failures between
+
+01:17:37.343 --> 01:17:40.943
+expectation, commitment, and
+
+01:17:38.943 --> 01:17:43.243
+communication, and then some behavioral
+
+01:17:40.943 --> 01:17:45.343
+failures in multi-agent systems, such as
+
+01:17:43.243 --> 01:17:47.042
+lack of diversity of outputs and hostile
+
+01:17:45.343 --> 01:17:50.843
+conflict resolution.
+
+01:17:47.042 --> 01:17:53.143
+So, uh I I did have a case study, um but
+
+01:17:50.843 --> 01:17:54.643
+I was worried time wouldn't permit and
+
+01:17:53.143 --> 01:17:56.943
+that was the case. I think we're at the
+
+01:17:54.643 --> 01:17:58.542
+end of lecture. Uh but if you do the
+
+01:17:56.943 --> 01:18:00.643
+slides are on the website, I do talk
+
+01:17:58.542 --> 01:18:02.542
+through an instance of building a C
+
+01:18:00.643 --> 01:18:04.343
+compiler with a team uh with an agent
+
+01:18:02.542 --> 01:18:06.743
+swarm that Anthropic wrote a blog post
+
+01:18:04.343 --> 01:18:08.542
+on. And there's some uh nice little
+
+01:18:06.743 --> 01:18:10.743
+figures about how this connects to the
+
+01:18:08.542 --> 01:18:12.943
+rest of lecture. So uh if you have some
+
+01:18:10.743 --> 01:18:14.743
+time, uh this might be a good example to
+
+01:18:12.943 --> 01:18:16.542
+look through and uh spend some time
+
+01:18:14.743 --> 01:18:17.743
+thinking about uh how this connects to
+
+01:18:16.542 --> 01:18:19.143
+what we just talked about, how they
+
+01:18:17.743 --> 01:18:21.843
+implemented each of these decisions of
+
+01:18:19.143 --> 01:18:24.042
+communication, coordination, um
+
+01:18:21.843 --> 01:18:25.443
+orchestration uh because each of those
+
+01:18:24.042 --> 01:18:27.542
+design decisions are addressed in this
+
+01:18:25.443 --> 01:18:29.042
+blog. And this is like an example of
+
+01:18:27.542 --> 01:18:31.443
+what a Frontier Lab is doing with
+
+01:18:29.042 --> 01:18:32.743
+multi-agent systems. Uh but I think I
+
+01:18:31.443 --> 01:18:35.943
+want to let you all get to your next
+
+01:18:32.743 --> 01:18:37.143
+classes. Um so we will just conclude
+
+01:18:35.943 --> 01:18:38.743
+with a quick summary of what we talked
+
+01:18:37.143 --> 01:18:40.743
+about today, which was single and
+
+01:18:38.743 --> 01:18:43.243
+multi-agent systems, orchestration
+
+01:18:40.743 --> 01:18:45.643
+patterns, communication, uh shared
+
+01:18:43.243 --> 01:18:47.343
+state, and some failures and challenges.
+
+01:18:45.643 --> 01:18:48.643
+So thank you all for your time and I
+
+01:18:47.343 --> 01:18:51.643
+will see you on Wednesday where we'll
+
+01:18:48.643 --> 01:18:51.643
+talk about optimization.
